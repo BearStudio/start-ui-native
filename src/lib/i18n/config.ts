@@ -7,7 +7,6 @@ import locales from '@/locales';
 export const i18nConfig = (
   language: keyof typeof locales | undefined
 ): InitOptions => ({
-  compatibilityJSON: 'v4',
   defaultNS: DEFAULT_NAMESPACE,
   ns: Object.keys(locales[DEFAULT_LANGUAGE_KEY]),
   lng: language,

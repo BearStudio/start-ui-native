@@ -10,7 +10,7 @@ const getExpoOrigin = () => Linking.createURL('', { scheme: appConfig.scheme });
 export const fetchWithAuth: typeof fetch = async (input, init) => {
   const request = input instanceof Request ? input : new Request(input, init);
   const headers = new Headers(request.headers);
-  const cookie = authClient.getCookie();
+  const cookie = await authClient.getCookie();
 
   if (cookie) {
     headers.set('cookie', cookie);
