@@ -137,7 +137,7 @@
     "oxlint": "1.99.0",
     "storybook": "11.1.0",
     "ts-plugin-sort-import-suggestions": "1.0.4",
-    "typescript": "6.0.3"
+    "typescript": "7.1.2"
   },
   "engines": {
     "node": ">=22.13"

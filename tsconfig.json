@@ -10,12 +10,11 @@
     "strictNullChecks": true,
     "noUncheckedIndexedAccess": true,
     "noImplicitAny": true,
-    "ignoreDeprecations": "6.0",
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["./src/*"],
+      "app.config": ["./app.config.ts"]
     },
-    "typeRoots": ["node_modules/@types", "src/types"],
+    "typeRoots": ["./node_modules/@types", "./src/types"],
     "plugins": [
       {
         "name": "ts-plugin-sort-import-suggestions",
