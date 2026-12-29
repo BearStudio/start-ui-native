@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, View } from 'react-native';
 
 import { api } from '@/lib/hey-api/api';
+import type { BookGetAllResponse } from '@/lib/hey-api/generated';
 import { useResponsiveValue } from '@/lib/responsive';
 
 import { List } from '@/components/ui/list';
@@ -37,10 +38,13 @@ export const ViewBooks = () => {
     if (books.isPending) return set('pending');
     if (books.status === 'error') return set('error');
 
-    if (!books.data.pages[0]?.total) return set('empty');
+    // TanStack Query 5.108+ no longer infers page shape when spreading
+    // hey-api infinite options with extra page-param fields.
+    const pages = books.data.pages as BookGetAllResponse[];
+    if (!pages[0]?.total) return set('empty');
 
     return set('default', {
-      data: books.data.pages.flatMap((page) => page.items),
+      data: pages.flatMap((page) => page.items),
     });
   });
 
