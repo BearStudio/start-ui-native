@@ -1,27 +1,12 @@
 {
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
-    "jsx": "react-jsx",
-    "moduleResolution": "Bundler",
-    "module": "ESNext",
-    "target": "ES2022",
-    "skipLibCheck": true,
     "strict": true,
-    "strictNullChecks": true,
     "noUncheckedIndexedAccess": true,
-    "noImplicitAny": true,
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
-    },
-    "typeRoots": ["node_modules/@types", "src/types"],
-    "plugins": [
-      {
-        "name": "ts-plugin-sort-import-suggestions",
-        "moveUpPatterns": ["@/", "\\.{1,2}/"],
-        "moveDownPatterns": ["lucide-react-native"]
-      }
-    ]
+      "@/*": ["./src/*"],
+      "app.config": ["./app.config.ts"]
+    }
   },
   "include": ["src", ".expo/types/**/*.ts", "expo-env.d.ts"]
 }
