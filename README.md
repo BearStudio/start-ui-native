@@ -242,9 +242,10 @@ The app downloads updates in the background, on launch and when it comes back to
 4. Set the [EAS environment variables](https://docs.expo.dev/eas/environment-variables/) for `development`, `preview` and `production`. They take precedence over the GitHub variables when publishing an update:
 
 ```bash
-eas env:set production --name APP_ENV --value production --visibility plaintext
 eas env:set production --name EXPO_PUBLIC_BASE_URL --value https://your-api.com --visibility plaintext
 ```
+
+   `APP_ENV` is not needed there, `eas.json` and the workflows already set it.
 
 5. Create a build for each channel you want to update, with the **EAS build** workflow
 
@@ -258,7 +259,7 @@ Run the **EAS Update** workflow and select a channel:
 | `staging`     | `staging`     | `preview`       |
 | `production`  | `production`  | `production`    |
 
-EAS has no built-in `staging` environment, so `preview` is used instead (`APP_ENV=preview` is handled as `staging` in `app.config.ts`).
+EAS has no built-in `staging` environment, so `preview` is used instead.
 
 ## Pull request previews
 

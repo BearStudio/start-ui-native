@@ -16,9 +16,8 @@ const downloadUpdate = async () => {
     if (update.isAvailable || update.isRollBackToEmbedded) {
       await Updates.fetchUpdateAsync();
     }
-  } catch (error) {
-    // Not actionable for the user, the next foreground will try again
-    console.warn('[expo-updates] update download failed', error);
+  } catch {
+    // Offline, or development client. The next foreground will try again.
   }
 };
 
@@ -27,21 +26,13 @@ const downloadUpdate = async () => {
  * When dismissed, the update is applied on the next cold start.
  */
 export const UpdateToast = () => {
-  if (__DEV__ || !Updates.isEnabled) {
-    return null;
-  }
-
-  return <UpdateToastContent />;
-};
-
-const UpdateToastContent = () => {
   const { t } = useTranslation(['updates']);
   const { backgroundColor, color } = useThemedStyle();
   const { isUpdatePending } = Updates.useUpdates();
 
   // expo-updates already checks on cold start, this covers the return from background
   useEffect(() => {
-    if (isUpdatePending) {
+    if (__DEV__ || !Updates.isEnabled || isUpdatePending) {
       return;
     }
 
@@ -82,7 +73,15 @@ const UpdateToastContent = () => {
           {t('updates:restart')}
         </Button>
       ),
-      cancel: { label: t('updates:later'), onClick: () => {} },
+      cancel: (
+        <Button
+          size="sm"
+          variant="ghost"
+          onPress={() => toast.dismiss(UPDATE_TOAST_ID)}
+        >
+          {t('updates:later')}
+        </Button>
+      ),
     });
   });
 
