@@ -73,10 +73,10 @@ const Input = ({
             'focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50',
             'aria-invalid:ring-destructive/30'
           ),
-          native: 'placeholder:text-muted-foreground/50',
         }),
         className
       )}
+      placeholderTextColorClassName="accent-muted-foreground"
       style={focusStyle}
       {...props}
     />

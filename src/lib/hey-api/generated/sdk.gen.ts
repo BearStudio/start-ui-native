@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AccountSubmitOnboardingData, AccountSubmitOnboardingResponses, AccountUpdateInfoData, AccountUpdateInfoResponses, BookCreateData, BookCreateResponses, BookDeleteByIdData, BookDeleteByIdResponses, BookGetAllData, BookGetAllResponses, BookGetByIdData, BookGetByIdResponses, BookUpdateByIdData, BookUpdateByIdResponses, ConfigDevtoolsData, ConfigDevtoolsResponses, ConfigEnvData, ConfigEnvResponses, GenreGetAllData, GenreGetAllResponses, UserCreateData, UserCreateResponses, UserDeleteByIdData, UserDeleteByIdResponses, UserGetAllData, UserGetAllResponses, UserGetByIdData, UserGetByIdResponses, UserGetUserSessionsData, UserGetUserSessionsResponses, UserRevokeUserSessionData, UserRevokeUserSessionResponses, UserRevokeUserSessionsData, UserRevokeUserSessionsResponses, UserUpdateByIdData, UserUpdateByIdResponses } from './types.gen';
+import type { AccountSubmitOnboardingData, AccountSubmitOnboardingErrors, AccountSubmitOnboardingResponses, AccountUpdateInfoData, AccountUpdateInfoErrors, AccountUpdateInfoResponses, BookCreateData, BookCreateErrors, BookCreateResponses, BookDeleteByIdData, BookDeleteByIdErrors, BookDeleteByIdResponses, BookGetAllData, BookGetAllErrors, BookGetAllResponses, BookGetByIdData, BookGetByIdErrors, BookGetByIdResponses, BookUpdateByIdData, BookUpdateByIdErrors, BookUpdateByIdResponses, ConfigDevtoolsData, ConfigDevtoolsErrors, ConfigDevtoolsResponses, ConfigEnvData, ConfigEnvErrors, ConfigEnvResponses, GenreGetAllData, GenreGetAllErrors, GenreGetAllResponses, UserCreateData, UserCreateErrors, UserCreateResponses, UserDeleteByIdData, UserDeleteByIdErrors, UserDeleteByIdResponses, UserGetAllData, UserGetAllErrors, UserGetAllResponses, UserGetByIdData, UserGetByIdErrors, UserGetByIdResponses, UserGetUserSessionsData, UserGetUserSessionsErrors, UserGetUserSessionsResponses, UserRevokeUserSessionData, UserRevokeUserSessionErrors, UserRevokeUserSessionResponses, UserRevokeUserSessionsData, UserRevokeUserSessionsErrors, UserRevokeUserSessionsResponses, UserUpdateByIdData, UserUpdateByIdErrors, UserUpdateByIdResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -18,7 +18,7 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
     meta?: keyof ClientMeta extends never ? Record<string, unknown> : ClientMeta;
 };
 
-export const accountSubmitOnboarding = <ThrowOnError extends boolean = false>(options: Options<AccountSubmitOnboardingData, ThrowOnError>): RequestResult<AccountSubmitOnboardingResponses, unknown, ThrowOnError> => (options.client ?? client).post<AccountSubmitOnboardingResponses, unknown, ThrowOnError>({
+export const accountSubmitOnboarding = <ThrowOnError extends boolean = false>(options: Options<AccountSubmitOnboardingData, ThrowOnError>): RequestResult<AccountSubmitOnboardingResponses, AccountSubmitOnboardingErrors, ThrowOnError> => (options.client ?? client).post<AccountSubmitOnboardingResponses, AccountSubmitOnboardingErrors, ThrowOnError>({
     security: [{
             in: 'cookie',
             name: 'apiKeyCookie',
@@ -32,7 +32,7 @@ export const accountSubmitOnboarding = <ThrowOnError extends boolean = false>(op
     }
 });
 
-export const accountUpdateInfo = <ThrowOnError extends boolean = false>(options: Options<AccountUpdateInfoData, ThrowOnError>): RequestResult<AccountUpdateInfoResponses, unknown, ThrowOnError> => (options.client ?? client).post<AccountUpdateInfoResponses, unknown, ThrowOnError>({
+export const accountUpdateInfo = <ThrowOnError extends boolean = false>(options: Options<AccountUpdateInfoData, ThrowOnError>): RequestResult<AccountUpdateInfoResponses, AccountUpdateInfoErrors, ThrowOnError> => (options.client ?? client).post<AccountUpdateInfoResponses, AccountUpdateInfoErrors, ThrowOnError>({
     security: [{
             in: 'cookie',
             name: 'apiKeyCookie',
@@ -46,7 +46,12 @@ export const accountUpdateInfo = <ThrowOnError extends boolean = false>(options:
     }
 });
 
-export const bookGetAll = <ThrowOnError extends boolean = false>(options?: Options<BookGetAllData, ThrowOnError>): RequestResult<BookGetAllResponses, unknown, ThrowOnError> => (options?.client ?? client).get<BookGetAllResponses, unknown, ThrowOnError>({
+/**
+ * List books
+ *
+ * List books, 20 per page by default. Filter with `searchTerm` (matches title or author). Use the returned `nextCursor` as `cursor` to get the next page.
+ */
+export const bookGetAll = <ThrowOnError extends boolean = false>(options?: Options<BookGetAllData, ThrowOnError>): RequestResult<BookGetAllResponses, BookGetAllErrors, ThrowOnError> => (options?.client ?? client).get<BookGetAllResponses, BookGetAllErrors, ThrowOnError>({
     security: [{
             in: 'cookie',
             name: 'apiKeyCookie',
@@ -56,7 +61,12 @@ export const bookGetAll = <ThrowOnError extends boolean = false>(options?: Optio
     ...options
 });
 
-export const bookCreate = <ThrowOnError extends boolean = false>(options: Options<BookCreateData, ThrowOnError>): RequestResult<BookCreateResponses, unknown, ThrowOnError> => (options.client ?? client).post<BookCreateResponses, unknown, ThrowOnError>({
+/**
+ * Create a book
+ *
+ * Create a book. `genreId` must be the id of a genre returned by `genre_getAll`. Titles are unique.
+ */
+export const bookCreate = <ThrowOnError extends boolean = false>(options: Options<BookCreateData, ThrowOnError>): RequestResult<BookCreateResponses, BookCreateErrors, ThrowOnError> => (options.client ?? client).post<BookCreateResponses, BookCreateErrors, ThrowOnError>({
     security: [{
             in: 'cookie',
             name: 'apiKeyCookie',
@@ -70,27 +80,12 @@ export const bookCreate = <ThrowOnError extends boolean = false>(options: Option
     }
 });
 
-export const bookDeleteById = <ThrowOnError extends boolean = false>(options: Options<BookDeleteByIdData, ThrowOnError>): RequestResult<BookDeleteByIdResponses, unknown, ThrowOnError> => (options.client ?? client).delete<BookDeleteByIdResponses, unknown, ThrowOnError>({
-    security: [{
-            in: 'cookie',
-            name: 'apiKeyCookie',
-            type: 'apiKey'
-        }, { scheme: 'bearer', type: 'http' }],
-    url: '/books/{id}',
-    ...options
-});
-
-export const bookGetById = <ThrowOnError extends boolean = false>(options: Options<BookGetByIdData, ThrowOnError>): RequestResult<BookGetByIdResponses, unknown, ThrowOnError> => (options.client ?? client).get<BookGetByIdResponses, unknown, ThrowOnError>({
-    security: [{
-            in: 'cookie',
-            name: 'apiKeyCookie',
-            type: 'apiKey'
-        }, { scheme: 'bearer', type: 'http' }],
-    url: '/books/{id}',
-    ...options
-});
-
-export const bookUpdateById = <ThrowOnError extends boolean = false>(options: Options<BookUpdateByIdData, ThrowOnError>): RequestResult<BookUpdateByIdResponses, unknown, ThrowOnError> => (options.client ?? client).post<BookUpdateByIdResponses, unknown, ThrowOnError>({
+/**
+ * Delete a book
+ *
+ * Delete a book by its id. This cannot be undone.
+ */
+export const bookDeleteById = <ThrowOnError extends boolean = false>(options: Options<BookDeleteByIdData, ThrowOnError>): RequestResult<BookDeleteByIdResponses, BookDeleteByIdErrors, ThrowOnError> => (options.client ?? client).delete<BookDeleteByIdResponses, BookDeleteByIdErrors, ThrowOnError>({
     security: [{
             in: 'cookie',
             name: 'apiKeyCookie',
@@ -104,7 +99,46 @@ export const bookUpdateById = <ThrowOnError extends boolean = false>(options: Op
     }
 });
 
-export const genreGetAll = <ThrowOnError extends boolean = false>(options?: Options<GenreGetAllData, ThrowOnError>): RequestResult<GenreGetAllResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GenreGetAllResponses, unknown, ThrowOnError>({
+/**
+ * Get a book
+ *
+ * Get a book by its id, with its genre.
+ */
+export const bookGetById = <ThrowOnError extends boolean = false>(options: Options<BookGetByIdData, ThrowOnError>): RequestResult<BookGetByIdResponses, BookGetByIdErrors, ThrowOnError> => (options.client ?? client).get<BookGetByIdResponses, BookGetByIdErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'apiKeyCookie',
+            type: 'apiKey'
+        }, { scheme: 'bearer', type: 'http' }],
+    url: '/books/{id}',
+    ...options
+});
+
+/**
+ * Update a book
+ *
+ * Update a book by its id. All fields are replaced: send the current values for the fields you do not want to change.
+ */
+export const bookUpdateById = <ThrowOnError extends boolean = false>(options: Options<BookUpdateByIdData, ThrowOnError>): RequestResult<BookUpdateByIdResponses, BookUpdateByIdErrors, ThrowOnError> => (options.client ?? client).post<BookUpdateByIdResponses, BookUpdateByIdErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'apiKeyCookie',
+            type: 'apiKey'
+        }, { scheme: 'bearer', type: 'http' }],
+    url: '/books/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List genres
+ *
+ * List book genres, 20 per page by default. Use a genre id as `genreId` when creating or updating a book.
+ */
+export const genreGetAll = <ThrowOnError extends boolean = false>(options?: Options<GenreGetAllData, ThrowOnError>): RequestResult<GenreGetAllResponses, GenreGetAllErrors, ThrowOnError> => (options?.client ?? client).get<GenreGetAllResponses, GenreGetAllErrors, ThrowOnError>({
     security: [{
             in: 'cookie',
             name: 'apiKeyCookie',
@@ -114,7 +148,7 @@ export const genreGetAll = <ThrowOnError extends boolean = false>(options?: Opti
     ...options
 });
 
-export const userGetAll = <ThrowOnError extends boolean = false>(options?: Options<UserGetAllData, ThrowOnError>): RequestResult<UserGetAllResponses, unknown, ThrowOnError> => (options?.client ?? client).get<UserGetAllResponses, unknown, ThrowOnError>({
+export const userGetAll = <ThrowOnError extends boolean = false>(options?: Options<UserGetAllData, ThrowOnError>): RequestResult<UserGetAllResponses, UserGetAllErrors, ThrowOnError> => (options?.client ?? client).get<UserGetAllResponses, UserGetAllErrors, ThrowOnError>({
     security: [{
             in: 'cookie',
             name: 'apiKeyCookie',
@@ -124,7 +158,7 @@ export const userGetAll = <ThrowOnError extends boolean = false>(options?: Optio
     ...options
 });
 
-export const userCreate = <ThrowOnError extends boolean = false>(options: Options<UserCreateData, ThrowOnError>): RequestResult<UserCreateResponses, unknown, ThrowOnError> => (options.client ?? client).post<UserCreateResponses, unknown, ThrowOnError>({
+export const userCreate = <ThrowOnError extends boolean = false>(options: Options<UserCreateData, ThrowOnError>): RequestResult<UserCreateResponses, UserCreateErrors, ThrowOnError> => (options.client ?? client).post<UserCreateResponses, UserCreateErrors, ThrowOnError>({
     security: [{
             in: 'cookie',
             name: 'apiKeyCookie',
@@ -138,27 +172,7 @@ export const userCreate = <ThrowOnError extends boolean = false>(options: Option
     }
 });
 
-export const userDeleteById = <ThrowOnError extends boolean = false>(options: Options<UserDeleteByIdData, ThrowOnError>): RequestResult<UserDeleteByIdResponses, unknown, ThrowOnError> => (options.client ?? client).delete<UserDeleteByIdResponses, unknown, ThrowOnError>({
-    security: [{
-            in: 'cookie',
-            name: 'apiKeyCookie',
-            type: 'apiKey'
-        }, { scheme: 'bearer', type: 'http' }],
-    url: '/users/{id}',
-    ...options
-});
-
-export const userGetById = <ThrowOnError extends boolean = false>(options: Options<UserGetByIdData, ThrowOnError>): RequestResult<UserGetByIdResponses, unknown, ThrowOnError> => (options.client ?? client).get<UserGetByIdResponses, unknown, ThrowOnError>({
-    security: [{
-            in: 'cookie',
-            name: 'apiKeyCookie',
-            type: 'apiKey'
-        }, { scheme: 'bearer', type: 'http' }],
-    url: '/users/{id}',
-    ...options
-});
-
-export const userUpdateById = <ThrowOnError extends boolean = false>(options: Options<UserUpdateByIdData, ThrowOnError>): RequestResult<UserUpdateByIdResponses, unknown, ThrowOnError> => (options.client ?? client).post<UserUpdateByIdResponses, unknown, ThrowOnError>({
+export const userDeleteById = <ThrowOnError extends boolean = false>(options: Options<UserDeleteByIdData, ThrowOnError>): RequestResult<UserDeleteByIdResponses, UserDeleteByIdErrors, ThrowOnError> => (options.client ?? client).delete<UserDeleteByIdResponses, UserDeleteByIdErrors, ThrowOnError>({
     security: [{
             in: 'cookie',
             name: 'apiKeyCookie',
@@ -172,7 +186,31 @@ export const userUpdateById = <ThrowOnError extends boolean = false>(options: Op
     }
 });
 
-export const userGetUserSessions = <ThrowOnError extends boolean = false>(options: Options<UserGetUserSessionsData, ThrowOnError>): RequestResult<UserGetUserSessionsResponses, unknown, ThrowOnError> => (options.client ?? client).get<UserGetUserSessionsResponses, unknown, ThrowOnError>({
+export const userGetById = <ThrowOnError extends boolean = false>(options: Options<UserGetByIdData, ThrowOnError>): RequestResult<UserGetByIdResponses, UserGetByIdErrors, ThrowOnError> => (options.client ?? client).get<UserGetByIdResponses, UserGetByIdErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'apiKeyCookie',
+            type: 'apiKey'
+        }, { scheme: 'bearer', type: 'http' }],
+    url: '/users/{id}',
+    ...options
+});
+
+export const userUpdateById = <ThrowOnError extends boolean = false>(options: Options<UserUpdateByIdData, ThrowOnError>): RequestResult<UserUpdateByIdResponses, UserUpdateByIdErrors, ThrowOnError> => (options.client ?? client).post<UserUpdateByIdResponses, UserUpdateByIdErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'apiKeyCookie',
+            type: 'apiKey'
+        }, { scheme: 'bearer', type: 'http' }],
+    url: '/users/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const userGetUserSessions = <ThrowOnError extends boolean = false>(options: Options<UserGetUserSessionsData, ThrowOnError>): RequestResult<UserGetUserSessionsResponses, UserGetUserSessionsErrors, ThrowOnError> => (options.client ?? client).get<UserGetUserSessionsResponses, UserGetUserSessionsErrors, ThrowOnError>({
     security: [{
             in: 'cookie',
             name: 'apiKeyCookie',
@@ -182,27 +220,35 @@ export const userGetUserSessions = <ThrowOnError extends boolean = false>(option
     ...options
 });
 
-export const userRevokeUserSessions = <ThrowOnError extends boolean = false>(options: Options<UserRevokeUserSessionsData, ThrowOnError>): RequestResult<UserRevokeUserSessionsResponses, unknown, ThrowOnError> => (options.client ?? client).post<UserRevokeUserSessionsResponses, unknown, ThrowOnError>({
+export const userRevokeUserSessions = <ThrowOnError extends boolean = false>(options: Options<UserRevokeUserSessionsData, ThrowOnError>): RequestResult<UserRevokeUserSessionsResponses, UserRevokeUserSessionsErrors, ThrowOnError> => (options.client ?? client).post<UserRevokeUserSessionsResponses, UserRevokeUserSessionsErrors, ThrowOnError>({
     security: [{
             in: 'cookie',
             name: 'apiKeyCookie',
             type: 'apiKey'
         }, { scheme: 'bearer', type: 'http' }],
     url: '/users/{id}/sessions/revoke',
-    ...options
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
 });
 
-export const userRevokeUserSession = <ThrowOnError extends boolean = false>(options: Options<UserRevokeUserSessionData, ThrowOnError>): RequestResult<UserRevokeUserSessionResponses, unknown, ThrowOnError> => (options.client ?? client).post<UserRevokeUserSessionResponses, unknown, ThrowOnError>({
+export const userRevokeUserSession = <ThrowOnError extends boolean = false>(options: Options<UserRevokeUserSessionData, ThrowOnError>): RequestResult<UserRevokeUserSessionResponses, UserRevokeUserSessionErrors, ThrowOnError> => (options.client ?? client).post<UserRevokeUserSessionResponses, UserRevokeUserSessionErrors, ThrowOnError>({
     security: [{
             in: 'cookie',
             name: 'apiKeyCookie',
             type: 'apiKey'
         }, { scheme: 'bearer', type: 'http' }],
     url: '/users/{id}/sessions/{sessionToken}/revoke',
-    ...options
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
 });
 
-export const configEnv = <ThrowOnError extends boolean = false>(options?: Options<ConfigEnvData, ThrowOnError>): RequestResult<ConfigEnvResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ConfigEnvResponses, unknown, ThrowOnError>({
+export const configEnv = <ThrowOnError extends boolean = false>(options?: Options<ConfigEnvData, ThrowOnError>): RequestResult<ConfigEnvResponses, ConfigEnvErrors, ThrowOnError> => (options?.client ?? client).get<ConfigEnvResponses, ConfigEnvErrors, ThrowOnError>({
     security: [{
             in: 'cookie',
             name: 'apiKeyCookie',
@@ -212,7 +258,7 @@ export const configEnv = <ThrowOnError extends boolean = false>(options?: Option
     ...options
 });
 
-export const configDevtools = <ThrowOnError extends boolean = false>(options?: Options<ConfigDevtoolsData, ThrowOnError>): RequestResult<ConfigDevtoolsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ConfigDevtoolsResponses, unknown, ThrowOnError>({
+export const configDevtools = <ThrowOnError extends boolean = false>(options?: Options<ConfigDevtoolsData, ThrowOnError>): RequestResult<ConfigDevtoolsResponses, ConfigDevtoolsErrors, ThrowOnError> => (options?.client ?? client).get<ConfigDevtoolsResponses, ConfigDevtoolsErrors, ThrowOnError>({
     security: [{
             in: 'cookie',
             name: 'apiKeyCookie',

@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
-import { AVAILABLE_LANGUAGES } from '@/lib/i18n/constants';
 import { useDisclosure } from '@/hooks/use-disclosure';
+import { AVAILABLE_LANGUAGES } from '@/lib/i18n/constants';
 
 import {
   IconCheck,

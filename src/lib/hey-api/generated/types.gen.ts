@@ -4,6 +4,26 @@ export type ClientOptions = {
     baseUrl: 'https://demo.start-ui.com/api/rest' | (string & {});
 };
 
+/**
+ * UndefinedError
+ */
+export type UndefinedError = {
+    defined: false;
+    code: string;
+    message: string;
+    data?: unknown;
+};
+
+/**
+ * DEMO_MODE_ENABLED
+ */
+export type DemoModeEnabled = {
+    defined: true;
+    code: 'DEMO_MODE_ENABLED';
+    message: string;
+    data?: unknown;
+};
+
 export type AccountSubmitOnboardingData = {
     body: {
         name: string;
@@ -12,6 +32,15 @@ export type AccountSubmitOnboardingData = {
     query?: never;
     url: '/account/submit-onboarding';
 };
+
+export type AccountSubmitOnboardingErrors = {
+    /**
+     * Demo mode is enabled
+     */
+    405: DemoModeEnabled | UndefinedError;
+};
+
+export type AccountSubmitOnboardingError = AccountSubmitOnboardingErrors[keyof AccountSubmitOnboardingErrors];
 
 export type AccountSubmitOnboardingResponses = {
     /**
@@ -28,6 +57,15 @@ export type AccountUpdateInfoData = {
     query?: never;
     url: '/account/info';
 };
+
+export type AccountUpdateInfoErrors = {
+    /**
+     * Demo mode is enabled
+     */
+    405: DemoModeEnabled | UndefinedError;
+};
+
+export type AccountUpdateInfoError = AccountUpdateInfoErrors[keyof AccountUpdateInfoErrors];
 
 export type AccountUpdateInfoResponses = {
     /**
@@ -46,6 +84,15 @@ export type BookGetAllData = {
     };
     url: '/books';
 };
+
+export type BookGetAllErrors = {
+    /**
+     * Demo mode is enabled
+     */
+    405: DemoModeEnabled | UndefinedError;
+};
+
+export type BookGetAllError = BookGetAllErrors[keyof BookGetAllErrors];
 
 export type BookGetAllResponses = {
     /**
@@ -88,6 +135,15 @@ export type BookCreateData = {
     url: '/books';
 };
 
+export type BookCreateErrors = {
+    /**
+     * Demo mode is enabled
+     */
+    405: DemoModeEnabled | UndefinedError;
+};
+
+export type BookCreateError = BookCreateErrors[keyof BookCreateErrors];
+
 export type BookCreateResponses = {
     /**
      * OK
@@ -113,13 +169,24 @@ export type BookCreateResponses = {
 export type BookCreateResponse = BookCreateResponses[keyof BookCreateResponses];
 
 export type BookDeleteByIdData = {
-    body?: never;
+    body?: {
+        [key: string]: unknown;
+    };
     path: {
         id: string;
     };
     query?: never;
     url: '/books/{id}';
 };
+
+export type BookDeleteByIdErrors = {
+    /**
+     * Demo mode is enabled
+     */
+    405: DemoModeEnabled | UndefinedError;
+};
+
+export type BookDeleteByIdError = BookDeleteByIdErrors[keyof BookDeleteByIdErrors];
 
 export type BookDeleteByIdResponses = {
     /**
@@ -136,6 +203,15 @@ export type BookGetByIdData = {
     query?: never;
     url: '/books/{id}';
 };
+
+export type BookGetByIdErrors = {
+    /**
+     * Demo mode is enabled
+     */
+    405: DemoModeEnabled | UndefinedError;
+};
+
+export type BookGetByIdError = BookGetByIdErrors[keyof BookGetByIdErrors];
 
 export type BookGetByIdResponses = {
     /**
@@ -176,6 +252,15 @@ export type BookUpdateByIdData = {
     url: '/books/{id}';
 };
 
+export type BookUpdateByIdErrors = {
+    /**
+     * Demo mode is enabled
+     */
+    405: DemoModeEnabled | UndefinedError;
+};
+
+export type BookUpdateByIdError = BookUpdateByIdErrors[keyof BookUpdateByIdErrors];
+
 export type BookUpdateByIdResponses = {
     /**
      * OK
@@ -211,6 +296,15 @@ export type GenreGetAllData = {
     url: '/genres';
 };
 
+export type GenreGetAllErrors = {
+    /**
+     * Demo mode is enabled
+     */
+    405: DemoModeEnabled | UndefinedError;
+};
+
+export type GenreGetAllError = GenreGetAllErrors[keyof GenreGetAllErrors];
+
 export type GenreGetAllResponses = {
     /**
      * OK
@@ -240,6 +334,15 @@ export type UserGetAllData = {
     };
     url: '/users';
 };
+
+export type UserGetAllErrors = {
+    /**
+     * Demo mode is enabled
+     */
+    405: DemoModeEnabled | UndefinedError;
+};
+
+export type UserGetAllError = UserGetAllErrors[keyof UserGetAllErrors];
 
 export type UserGetAllResponses = {
     /**
@@ -275,6 +378,15 @@ export type UserCreateData = {
     url: '/users';
 };
 
+export type UserCreateErrors = {
+    /**
+     * Demo mode is enabled
+     */
+    405: DemoModeEnabled | UndefinedError;
+};
+
+export type UserCreateError = UserCreateErrors[keyof UserCreateErrors];
+
 export type UserCreateResponses = {
     /**
      * OK
@@ -295,13 +407,24 @@ export type UserCreateResponses = {
 export type UserCreateResponse = UserCreateResponses[keyof UserCreateResponses];
 
 export type UserDeleteByIdData = {
-    body?: never;
+    body?: {
+        [key: string]: unknown;
+    };
     path: {
         id: string;
     };
     query?: never;
     url: '/users/{id}';
 };
+
+export type UserDeleteByIdErrors = {
+    /**
+     * Demo mode is enabled
+     */
+    405: DemoModeEnabled | UndefinedError;
+};
+
+export type UserDeleteByIdError = UserDeleteByIdErrors[keyof UserDeleteByIdErrors];
 
 export type UserDeleteByIdResponses = {
     /**
@@ -318,6 +441,15 @@ export type UserGetByIdData = {
     query?: never;
     url: '/users/{id}';
 };
+
+export type UserGetByIdErrors = {
+    /**
+     * Demo mode is enabled
+     */
+    405: DemoModeEnabled | UndefinedError;
+};
+
+export type UserGetByIdError = UserGetByIdErrors[keyof UserGetByIdErrors];
 
 export type UserGetByIdResponses = {
     /**
@@ -351,6 +483,15 @@ export type UserUpdateByIdData = {
     url: '/users/{id}';
 };
 
+export type UserUpdateByIdErrors = {
+    /**
+     * Demo mode is enabled
+     */
+    405: DemoModeEnabled | UndefinedError;
+};
+
+export type UserUpdateByIdError = UserUpdateByIdErrors[keyof UserUpdateByIdErrors];
+
 export type UserUpdateByIdResponses = {
     /**
      * OK
@@ -382,6 +523,15 @@ export type UserGetUserSessionsData = {
     url: '/users/{userId}/sessions';
 };
 
+export type UserGetUserSessionsErrors = {
+    /**
+     * Demo mode is enabled
+     */
+    405: DemoModeEnabled | UndefinedError;
+};
+
+export type UserGetUserSessionsError = UserGetUserSessionsErrors[keyof UserGetUserSessionsErrors];
+
 export type UserGetUserSessionsResponses = {
     /**
      * OK
@@ -402,13 +552,24 @@ export type UserGetUserSessionsResponses = {
 export type UserGetUserSessionsResponse = UserGetUserSessionsResponses[keyof UserGetUserSessionsResponses];
 
 export type UserRevokeUserSessionsData = {
-    body?: never;
+    body?: {
+        [key: string]: unknown;
+    };
     path: {
         id: string;
     };
     query?: never;
     url: '/users/{id}/sessions/revoke';
 };
+
+export type UserRevokeUserSessionsErrors = {
+    /**
+     * Demo mode is enabled
+     */
+    405: DemoModeEnabled | UndefinedError;
+};
+
+export type UserRevokeUserSessionsError = UserRevokeUserSessionsErrors[keyof UserRevokeUserSessionsErrors];
 
 export type UserRevokeUserSessionsResponses = {
     /**
@@ -418,7 +579,9 @@ export type UserRevokeUserSessionsResponses = {
 };
 
 export type UserRevokeUserSessionData = {
-    body?: never;
+    body?: {
+        [key: string]: unknown;
+    };
     path: {
         id: string;
         sessionToken: string;
@@ -426,6 +589,15 @@ export type UserRevokeUserSessionData = {
     query?: never;
     url: '/users/{id}/sessions/{sessionToken}/revoke';
 };
+
+export type UserRevokeUserSessionErrors = {
+    /**
+     * Demo mode is enabled
+     */
+    405: DemoModeEnabled | UndefinedError;
+};
+
+export type UserRevokeUserSessionError = UserRevokeUserSessionErrors[keyof UserRevokeUserSessionErrors];
 
 export type UserRevokeUserSessionResponses = {
     /**
@@ -440,6 +612,15 @@ export type ConfigEnvData = {
     query?: never;
     url: '/config/env';
 };
+
+export type ConfigEnvErrors = {
+    /**
+     * Demo mode is enabled
+     */
+    405: DemoModeEnabled | UndefinedError;
+};
+
+export type ConfigEnvError = ConfigEnvErrors[keyof ConfigEnvErrors];
 
 export type ConfigEnvResponses = {
     /**
@@ -462,6 +643,15 @@ export type ConfigDevtoolsData = {
     query?: never;
     url: '/config/devtools';
 };
+
+export type ConfigDevtoolsErrors = {
+    /**
+     * Demo mode is enabled
+     */
+    405: DemoModeEnabled | UndefinedError;
+};
+
+export type ConfigDevtoolsError = ConfigDevtoolsErrors[keyof ConfigDevtoolsErrors];
 
 export type ConfigDevtoolsResponses = {
     /**

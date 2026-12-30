@@ -17,7 +17,7 @@ function useSkeletonPulse() {
   const sv = useSharedValue(1);
 
   React.useEffect(() => {
-    sv.value = withRepeat(withTiming(0.5, { duration }), -1, true);
+    sv.set(withRepeat(withTiming(0.5, { duration }), -1, true));
   }, [sv]);
   return useAnimatedStyle(() => ({ opacity: sv.value }), [sv]);
 }

@@ -5,8 +5,8 @@ import { View } from 'react-native';
 import { toast } from 'sonner-native';
 import z from 'zod';
 
-import { useAppForm } from '@/lib/tanstack-form/config';
 import { useDisclosure } from '@/hooks/use-disclosure';
+import { useAppForm } from '@/lib/tanstack-form/config';
 
 import { IconEdit3, IconLogOut } from '@/components/icons/generated';
 import { Icon } from '@/components/icons/icon';

@@ -3,7 +3,6 @@
   "plugins": ["react", "react-hooks", "unicorn", "typescript", "node"],
   "jsPlugins": [
     "@tanstack/eslint-plugin-query",
-    "eslint-plugin-simple-import-sort",
     "eslint-plugin-sonarjs",
     "eslint-plugin-storybook"
   ],
@@ -13,7 +12,6 @@
   "ignorePatterns": [
     "src/lib/hey-api/generated/**",
     ".rnstorybook/storybook.requires.ts",
-    "uniwind-types.d.ts",
     "src/uniwind-types.d.ts"
   ],
   "rules": {
@@ -36,32 +34,6 @@
       {
         "case": "kebabCase",
         "ignore": ["^Icon(.*)\\.tsx", "^Logo.tsx"]
-      }
-    ],
-    "simple-import-sort/exports": "warn",
-    "simple-import-sort/imports": [
-      "warn",
-      {
-        "groups": [
-          ["^@?\\w", "^\\u0000"],
-          ["^.+\\.s?css$"],
-          ["^@/lib", "^@/hooks"],
-          ["^@/data"],
-          ["^@/components"],
-          ["^@/"],
-          [
-            "^\\./?$",
-            "^\\.(?!/?$)",
-            "^\\.\\./?$",
-            "^\\.\\.(?!/?$)",
-            "^\\.\\./\\.\\./?$",
-            "^\\.\\./\\.\\.(?!/?$)",
-            "^\\.\\./\\.\\./\\.\\./?$",
-            "^\\.\\./\\.\\./\\.\\.(?!/?$)"
-          ],
-          ["^@/types"],
-          ["^"]
-        ]
       }
     ],
     "@tanstack/query/exhaustive-deps": "error",

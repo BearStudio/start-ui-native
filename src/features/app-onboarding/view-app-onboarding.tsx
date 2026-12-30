@@ -43,7 +43,7 @@ function useScrollHandler() {
 
   const scrollHandler = useAnimatedScrollHandler({
     onScroll: (event) => {
-      scrollX.value = event.contentOffset.x;
+      scrollX.set(event.contentOffset.x);
     },
   });
 
@@ -56,11 +56,13 @@ function useExitAnimation(doneOnboarding: () => void) {
     opacity: interpolate(exitProgress.value, [0, 1], [1, 0]),
   }));
   const handleDone = useCallback(() => {
-    exitProgress.value = withTiming(1, { duration: 400 }, (finished) => {
-      if (finished) {
-        scheduleOnRN(doneOnboarding);
-      }
-    });
+    exitProgress.set(
+      withTiming(1, { duration: 400 }, (finished) => {
+        if (finished) {
+          scheduleOnRN(doneOnboarding);
+        }
+      })
+    );
   }, [doneOnboarding, exitProgress]);
   return { exitAnimatedStyle, handleDone };
 }
@@ -85,7 +87,7 @@ export const ViewOnboarding = () => {
 
   useEffect(() => {
     const offset = currentScreenIndexRef.current * windows.width;
-    scrollX.value = offset;
+    scrollX.set(offset);
     listRef.current?.scrollToOffset({ offset, animated: false });
   }, [scrollX, windows.width]);
 
