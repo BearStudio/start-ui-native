@@ -4,13 +4,16 @@ import { Link } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, View } from 'react-native';
 
+import { useRefreshOnFocus } from '@/hooks/use-refresh-on-focus';
 import { api } from '@/lib/hey-api/api';
 import type { BookGetAllResponse } from '@/lib/hey-api/generated';
 import { useResponsiveValue } from '@/lib/responsive';
 
+import { IconBookOpenFill } from '@/components/icons/generated';
+import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import { List } from '@/components/ui/list';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Text } from '@/components/ui/text';
 
 import {
   BOOK_COVER_ASPECT_RATIO,
@@ -27,6 +30,7 @@ const BOOKS_NUM_COLUMNS = {
 export const ViewBooks = () => {
   const { t } = useTranslation(['books']);
   const numColumns = useResponsiveValue(BOOKS_NUM_COLUMNS);
+  useRefreshOnFocus(api.bookGetAllInfiniteQueryKey());
 
   const books = useInfiniteQuery({
     ...api.bookGetAllInfiniteOptions(),
@@ -35,8 +39,11 @@ export const ViewBooks = () => {
   });
 
   const ui = getUiState((set) => {
-    if (books.isPending) return set('pending');
-    if (books.status === 'error') return set('error');
+    // Offline, the first load is paused: show the error instead of the loader.
+    if (books.isPending && !books.isPaused) return set('pending');
+    // Not based on the status: keep the loaded books when a refetch or the
+    // next page fails.
+    if (!books.data) return set('error');
 
     // Spreading hey-api infinite options with extra page-param fields
     // drops page-item inference in TanStack Query 5.108+.
@@ -69,11 +76,20 @@ export const ViewBooks = () => {
             )}
           </View>
         ))
-        .match('error', () => <></>)
+        .match('error', () => (
+          <ErrorState
+            title={t('books:list.error')}
+            onRetry={() => {
+              void books.refetch();
+            }}
+          />
+        ))
         .match('empty', () => (
-          <View className="px-safe-offset-4 pb-safe md:px-safe-offset-6">
-            <Text>{t('books:list.empty')}</Text>
-          </View>
+          <EmptyState
+            icon={IconBookOpenFill}
+            title={t('books:list.empty')}
+            description={t('books:list.emptyDescription')}
+          />
         ))
         .match('default', ({ data }) => (
           <List
@@ -97,7 +113,7 @@ export const ViewBooks = () => {
               </Link>
             )}
             onEndReached={() => {
-              if (!books.hasNextPage) {
+              if (!books.hasNextPage || books.isFetchingNextPage) {
                 return;
               }
               books.fetchNextPage();

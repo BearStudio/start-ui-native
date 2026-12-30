@@ -19,6 +19,7 @@ type AppEnv =
   | 'production'
   | 'storybook';
 const APP_ENV = (process.env.APP_ENV || 'production') as AppEnv;
+const OBSERVE_ENABLED = process.env.EXPO_PUBLIC_OBSERVE_ENABLED === 'true';
 
 const getDynamicAppConfig = (environment: AppEnv) => {
   switch (environment) {
@@ -137,6 +138,12 @@ export default {
     'expo-web-browser',
     'expo-secure-store',
     'expo-localization',
+    [
+      'expo-observe',
+      // Without consent, Observe collects and sends nothing. The native module
+      // otherwise sends metrics from release builds without any JS call.
+      { consent: OBSERVE_ENABLED ? 'granted' : 'not-granted' },
+    ],
     'expo-font',
     'expo-status-bar',
     [

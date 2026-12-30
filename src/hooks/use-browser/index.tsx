@@ -10,6 +10,8 @@ type BrowserVariables = {
 export const useBrowser = () => {
   return useMutation({
     mutationKey: ['browser'],
+    // The in-app browser opens offline too: do not wait for the network.
+    networkMode: 'always',
     mutationFn: ({ url, options }: BrowserVariables) =>
       WebBrowser.openBrowserAsync(url, {
         ...options,

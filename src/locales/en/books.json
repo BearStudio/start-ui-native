@@ -7,6 +7,13 @@
     "byCapitalized": "By"
   },
   "list": {
-    "empty": "There are no books"
+    "empty": "There are no books",
+    "emptyDescription": "When books are added, they will show up here.",
+    "error": "We couldn't load the books"
+  },
+  "detail": {
+    "error": "We couldn't load this book",
+    "notFound": "This book doesn't exist",
+    "notFoundDescription": "It may have been removed."
   }
 }

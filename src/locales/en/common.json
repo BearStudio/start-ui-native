@@ -15,5 +15,10 @@
       "light": "Light",
       "dark": "Dark"
     }
+  },
+  "errorState": {
+    "title": "Something went wrong",
+    "description": "Check your connection and try again.",
+    "retry": "Try again"
   }
 }

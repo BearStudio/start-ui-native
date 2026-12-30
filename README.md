@@ -42,7 +42,11 @@ EXPO_PUBLIC_BASE_URL # Base URL of your server, useful if you are using Start UI
 # OPTIONAL TO OVERRIDE
 EXPO_PUBLIC_AUTH_URL # Better-auth url (default `${EXPO_PUBLIC_BASE_URL}/api/auth`)
 EXPO_PUBLIC_OPENAPI_URL # OpenAPI contract URL (default `${EXPO_PUBLIC_BASE_URL}/api/openapi/app/schema`)
+EXPO_PUBLIC_OBSERVE_ENABLED # `true` to enable Expo Observe metrics and error reporting (default disabled)
 ```
+
+> [!NOTE]
+> `EXPO_PUBLIC_OBSERVE_ENABLED` is also read at prebuild time: changing it requires a new native build. Set the same value in the `OBSERVE_ENABLED` GitHub variable (see [Variables](#variables)) and in your EAS environment variables, otherwise builds and updates get different fingerprints and updates are not received. Set your own `EAS_PROJECT_ID` in `app.config.ts` first, as data is sent to that project. Data is only sent from release builds.
 
 ## API SDK generation
 
@@ -183,6 +187,7 @@ Add at **Settings → Secrets and variables → Actions → Variables**:
 | `API_URL`        | Base URL of your API server                                                          | EAS builds, preview, update, code quality, prepare-production |
 | `AUTH_URL`       | Better Auth URL (e.g. `https://your-api.com/api/auth`)                               | EAS builds, preview, update, code quality, prepare-production |
 | `OPENAPI_URL`    | OpenAPI schema URL (e.g. `https://your-api.com/api/openapi/app/schema`)              | EAS builds, preview, update, code quality, prepare-production |
+| `OBSERVE_ENABLED` | `true` to enable Expo Observe (optional, disabled by default)                        | EAS builds, preview, update, prepare-production               |
 | `ASC_API_KEY_ID` | App Store Connect API Key ID (e.g. `H3KZ2V5L32`) for the Release Production workflow | prepare-production                                            |
 
 

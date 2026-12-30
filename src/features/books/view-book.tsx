@@ -5,8 +5,11 @@ import { View } from 'react-native';
 
 import { api } from '@/lib/hey-api/api';
 
+import { IconBookOpenFill } from '@/components/icons/generated';
 import { Card, CardBody } from '@/components/ui/card';
 import { Divider } from '@/components/ui/divider';
+import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import { FullLoader } from '@/components/ui/full-loader';
 import { Text } from '@/components/ui/text';
 
@@ -16,11 +19,19 @@ import { ViewSafeScrollContent } from '@/layout/view-safe-scroll-content';
 export const ViewBook = (props: { bookId: string }) => {
   const { t } = useTranslation(['books']);
 
-  const book = useQuery(api.bookGetByIdOptions({ path: { id: props.bookId } }));
+  const book = useQuery({
+    ...api.bookGetByIdOptions({ path: { id: props.bookId } }),
+    // Retrying a missing book only delays the not found state.
+    retry: (failureCount, error) =>
+      error.code !== 'NOT_FOUND' && failureCount < 3,
+  });
 
   const ui = getUiState((set) => {
-    if (book.isPending) return set('pending');
-    if (book.status === 'error') return set('error');
+    // Offline, the first load is paused: show the error instead of the loader.
+    if (book.isPending && !book.isPaused) return set('pending');
+    if (book.error?.code === 'NOT_FOUND') return set('not-found');
+    // Not based on the status: keep the loaded book when a refetch fails.
+    if (!book.data) return set('error');
 
     return set('default', {
       data: book.data,
@@ -31,7 +42,21 @@ export const ViewBook = (props: { bookId: string }) => {
     <ViewSafeScrollContent withHeader>
       {ui
         .match('pending', () => <FullLoader />)
-        .match('error', () => <></>)
+        .match('error', () => (
+          <ErrorState
+            title={t('books:detail.error')}
+            onRetry={() => {
+              void book.refetch();
+            }}
+          />
+        ))
+        .match('not-found', () => (
+          <EmptyState
+            icon={IconBookOpenFill}
+            title={t('books:detail.notFound')}
+            description={t('books:detail.notFoundDescription')}
+          />
+        ))
         .match('default', ({ data }) => (
           <View className="flex-col gap-4 md:flex-row md:items-start">
             <View className="md:flex-1">

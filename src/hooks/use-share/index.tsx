@@ -10,6 +10,8 @@ type ShareVariables = {
 export const useShare = () => {
   return useMutation({
     mutationKey: ['share'],
+    // The share sheet opens offline too: do not wait for the network.
+    networkMode: 'always',
     mutationFn: ({ content, options }: ShareVariables) =>
       Share.share(content, options),
     onError: (error) => {

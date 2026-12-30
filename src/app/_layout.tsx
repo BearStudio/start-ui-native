@@ -25,6 +25,8 @@ import { SplashScreenManager } from '@/layout/splash-screen-manager';
 // SplashScreen hide management in splash-screen-manager.tsx
 SplashScreen.preventAutoHideAsync();
 
+export { RootErrorFallback as ErrorBoundary } from '@/features/error/error-fallback';
+
 export default function RootLayout() {
   useThemeSync();
   const themedStyle = useThemedStyle();
