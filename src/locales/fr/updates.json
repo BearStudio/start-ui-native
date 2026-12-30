@@ -1,8 +1,7 @@
 {
-  "banner": {
-    "message": "Une nouvelle version de l'application est disponible.",
-    "update": "Mettre à jour",
-    "reload": "Recharger",
-    "downloading": "Téléchargement…"
-  }
+  "title": "Mise à jour prête",
+  "description": "Redémarrez l'application pour profiter de la dernière version.",
+  "restart": "Redémarrer",
+  "later": "Plus tard",
+  "error": "La mise à jour n'a pas pu être appliquée. Fermez puis rouvrez l'application."
 }

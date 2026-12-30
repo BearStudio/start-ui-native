@@ -1,8 +1,7 @@
 {
-  "banner": {
-    "message": "A new version of the app is available.",
-    "update": "Update",
-    "reload": "Reload",
-    "downloading": "Downloading…"
-  }
+  "title": "Update ready",
+  "description": "Restart the app to get the latest version.",
+  "restart": "Restart",
+  "later": "Later",
+  "error": "The update could not be applied. Close and reopen the app."
 }
