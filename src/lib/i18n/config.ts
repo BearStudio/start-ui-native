@@ -15,9 +15,6 @@ export const i18nConfig = (language: LanguageKey): InitOptions => ({
   resources: locales,
   fallbackLng: DEFAULT_LANGUAGE_KEY,
   supportedLngs: Object.keys(locales),
-  // Map regional tags (`fr-CA`) onto a bundled language (`fr`) when present.
-  nonExplicitSupportedLngs: true,
-  load: 'languageOnly',
 
   interpolation: {
     escapeValue: false, // react already safes from xss

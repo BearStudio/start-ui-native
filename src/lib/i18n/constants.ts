@@ -21,32 +21,3 @@ export const AVAILABLE_LANGUAGES = [
 ] satisfies Language[];
 
 export const LANGUAGE_STORAGE_KEY = 'language';
-
-const SUPPORTED_LANGUAGE_KEYS = new Set<string>(
-  AVAILABLE_LANGUAGES.map((language) => language.key)
-);
-
-/**
- * Map a device or stored locale onto a bundled language.
- * `fr-CA` → `fr` when French is supported; `de-DE` → `en` (fallback).
- */
-export function resolveSupportedLanguage(
-  value: string | null | undefined
-): LanguageKey {
-  if (!value) {
-    return DEFAULT_LANGUAGE_KEY;
-  }
-
-  const normalized = value.trim().replaceAll('_', '-').toLowerCase();
-
-  if (SUPPORTED_LANGUAGE_KEYS.has(normalized)) {
-    return normalized as LanguageKey;
-  }
-
-  const base = normalized.split('-')[0];
-  if (base && SUPPORTED_LANGUAGE_KEYS.has(base)) {
-    return base as LanguageKey;
-  }
-
-  return DEFAULT_LANGUAGE_KEY;
-}

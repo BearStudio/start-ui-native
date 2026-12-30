@@ -15,7 +15,6 @@ import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { Button } from '@/components/ui/button';
 import { Card, CardBody, CardHeader, CardTitle } from '@/components/ui/card';
 import { Divider } from '@/components/ui/divider';
-import { ErrorState } from '@/components/ui/error-state';
 import { FullLoader } from '@/components/ui/full-loader';
 import { LocaleSwitcher } from '@/components/ui/locale-switcher';
 import { Text } from '@/components/ui/text';
@@ -61,12 +60,9 @@ export const ViewAccount = () => {
   };
 
   const ui = getUiState((set) => {
-    if (session.isPending) return set('pending');
-    // Keep showing the account (and sign out) when a session refresh fails.
-    if (session.error && !session.data) return set('error');
-
-    // The logged layout redirects to the sign-in screen.
-    if (!session.data) return set('not-logged');
+    // Without a session, the logged layout replaces this screen. When only a
+    // refresh fails, keep showing the account (and sign out).
+    if (!session.data) return set('pending');
 
     return set('default', {
       data: session.data,
@@ -80,15 +76,6 @@ export const ViewAccount = () => {
           <View className="flex md:flex-1">
             {ui
               .match('pending', () => <FullLoader />)
-              .match('error', () => (
-                <ErrorState
-                  title={t('account:user.loadError')}
-                  onRetry={() => {
-                    void session.refetch();
-                  }}
-                />
-              ))
-              .match('not-logged', () => <></>)
               .match('default', ({ data }) => (
                 <Card>
                   <CardHeader>

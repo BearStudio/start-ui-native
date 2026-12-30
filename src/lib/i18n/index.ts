@@ -6,19 +6,32 @@ import { initReactI18next } from 'react-i18next';
 
 import { i18nConfig } from '@/lib/i18n/config';
 import {
+  AVAILABLE_LANGUAGES,
   DEFAULT_LANGUAGE_KEY,
   LANGUAGE_STORAGE_KEY,
-  resolveSupportedLanguage,
   type LanguageKey,
 } from '@/lib/i18n/constants';
 import { reportError } from '@/lib/report-error';
 
+const isAvailableLanguage = (
+  code: string | null | undefined
+): code is LanguageKey =>
+  AVAILABLE_LANGUAGES.some((language) => language.key === code);
+
+/**
+ * First bundled language among the stored one and the device ones, in order.
+ * Regional tags match their language: `fr-CA` → `fr`.
+ */
 const detectLanguage = async (): Promise<LanguageKey> => {
   try {
     const storedLanguage = await AsyncStorage.getItem(LANGUAGE_STORAGE_KEY);
-    const deviceLocale = getLocales()[0];
-    return resolveSupportedLanguage(
-      storedLanguage ?? deviceLocale?.languageTag ?? deviceLocale?.languageCode
+    const deviceLanguages = getLocales().flatMap((locale) => [
+      locale.languageTag,
+      locale.languageCode,
+    ]);
+    return (
+      [storedLanguage, ...deviceLanguages].find(isAvailableLanguage) ??
+      DEFAULT_LANGUAGE_KEY
     );
   } catch (error) {
     reportError(error);

@@ -1,7 +1,6 @@
 {
   "user": {
     "signOut": "Sign out",
-    "loadError": "We couldn't load your account",
     "name": "Name",
     "email": "Email",
     "updateName": {

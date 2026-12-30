@@ -3,7 +3,6 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { useRefreshOnFocus } from '@/hooks/use-refresh-on-focus';
 import { api } from '@/lib/hey-api/api';
 
 import { IconBookOpenFill } from '@/components/icons/generated';
@@ -20,17 +19,19 @@ import { ViewSafeScrollContent } from '@/layout/view-safe-scroll-content';
 export const ViewBook = (props: { bookId: string }) => {
   const { t } = useTranslation(['books']);
 
-  const bookOptions = api.bookGetByIdOptions({ path: { id: props.bookId } });
-  const book = useQuery(bookOptions);
-  useRefreshOnFocus(bookOptions.queryKey);
+  const book = useQuery({
+    ...api.bookGetByIdOptions({ path: { id: props.bookId } }),
+    // Retrying a missing book only delays the not found state.
+    retry: (failureCount, error) =>
+      error.code !== 'NOT_FOUND' && failureCount < 3,
+  });
 
   const ui = getUiState((set) => {
-    // Offline, the first load is paused and would stay pending forever.
-    if (book.isPending && book.isPaused) return set('error');
-    if (book.isPending) return set('pending');
+    // Offline, the first load is paused: show the error instead of the loader.
+    if (book.isPending && !book.isPaused) return set('pending');
     if (book.error?.code === 'NOT_FOUND') return set('not-found');
-    // Keep showing the loaded book when a refetch fails.
-    if (book.isLoadingError) return set('error');
+    // Not based on the status: keep the loaded book when a refetch fails.
+    if (!book.data) return set('error');
 
     return set('default', {
       data: book.data,

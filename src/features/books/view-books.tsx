@@ -39,11 +39,11 @@ export const ViewBooks = () => {
   });
 
   const ui = getUiState((set) => {
-    // Offline, the first load is paused and would stay pending forever.
-    if (books.isPending && books.isPaused) return set('error');
-    if (books.isPending) return set('pending');
-    // Keep showing the loaded books when a refetch or the next page fails.
-    if (books.isLoadingError) return set('error');
+    // Offline, the first load is paused: show the error instead of the loader.
+    if (books.isPending && !books.isPaused) return set('pending');
+    // Not based on the status: keep the loaded books when a refetch or the
+    // next page fails.
+    if (!books.data) return set('error');
 
     // Spreading hey-api infinite options with extra page-param fields
     // drops page-item inference in TanStack Query 5.108+.

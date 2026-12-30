@@ -20,9 +20,5 @@
     "title": "Something went wrong",
     "description": "Check your connection and try again.",
     "retry": "Try again"
-  },
-  "emptyState": {
-    "title": "Nothing here yet",
-    "description": "There's nothing to show right now."
   }
 }
