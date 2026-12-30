@@ -17,23 +17,23 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: cn(
-          'bg-primary shadow-sm shadow-black/5 active:bg-primary/90',
+          'bg-primary active:bg-primary/90 shadow-sm shadow-black/5',
           Platform.select({ web: 'hover:bg-primary/90' })
         ),
         destructive: cn(
-          'bg-destructive shadow-sm shadow-black/5 active:bg-destructive/90',
+          'bg-destructive active:bg-destructive/90 shadow-sm shadow-black/5',
           Platform.select({
             web: 'hover:bg-destructive/90 focus-visible:ring-destructive/30',
           })
         ),
         outline: cn(
-          'border border-border bg-background shadow-sm shadow-black/5 active:bg-accent',
+          'border-border bg-background active:bg-accent border shadow-sm shadow-black/5',
           Platform.select({
             web: 'hover:bg-accent',
           })
         ),
         secondary: cn(
-          'border border-border bg-background shadow-xs',
+          'border-border bg-background border shadow-xs',
           Platform.select({ web: 'hover:bg-accent' })
         ),
         ghost: cn(
@@ -67,7 +67,7 @@ const buttonVariants = cva(
 
 const buttonTextVariants = cva(
   cn(
-    'text-sm font-medium text-foreground',
+    'text-foreground text-sm font-medium',
     Platform.select({ web: 'pointer-events-none transition-colors' })
   ),
   {
