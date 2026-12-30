@@ -129,6 +129,7 @@ export default {
     'expo-web-browser',
     'expo-secure-store',
     'expo-localization',
+    'expo-observe',
     'expo-font',
     'expo-status-bar',
     [

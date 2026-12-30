@@ -13,5 +13,10 @@
   "notFound": {
     "title": "This page doesn't exists 🤔",
     "backInSafety": "Back in safe place"
+  },
+  "errorBoundary": {
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred. You can try again.",
+    "retry": "Try again"
   }
 }

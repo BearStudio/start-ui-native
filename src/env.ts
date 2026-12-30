@@ -18,6 +18,12 @@ export const env = createEnv({
     EXPO_PUBLIC_AUTH_URL: z.url().optional(),
     /** OpenAPI schema URL for API client generation. Defaults to `{BASE_URL}/api/openapi/app/schema` when unset. */
     EXPO_PUBLIC_OPENAPI_URL: z.url().optional(),
+    /**
+     * Expo Observe error reporting. Unset: production native builds only.
+     * `true` also reports from development native builds. `false` disables it.
+     * Always a no-op in Expo Go (native module is not included).
+     */
+    EXPO_PUBLIC_OBSERVE_ENABLED: z.enum(['true', 'false']).optional(),
   },
   shared: {
     /** Node runtime mode. Enables dev-only UI when set to `development`. */
@@ -36,6 +42,7 @@ export const env = createEnv({
     EXPO_PUBLIC_OPENAPI_URL:
       process.env.EXPO_PUBLIC_OPENAPI_URL ??
       (baseUrl ? `${baseUrl}/api/openapi/app/schema` : undefined),
+    EXPO_PUBLIC_OBSERVE_ENABLED: process.env.EXPO_PUBLIC_OBSERVE_ENABLED,
     NODE_ENV: process.env.NODE_ENV,
     EXPO_OS: process.env.EXPO_OS,
   },

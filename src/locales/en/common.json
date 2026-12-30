@@ -15,5 +15,13 @@
       "light": "Light",
       "dark": "Dark"
     }
+  },
+  "errorState": {
+    "title": "Something went wrong",
+    "description": "We couldn't load this content.",
+    "retry": "Try again"
+  },
+  "emptyState": {
+    "title": "Nothing here yet"
   }
 }

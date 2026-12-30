@@ -6,23 +6,41 @@ import { initReactI18next } from 'react-i18next';
 
 import { i18nConfig } from '@/lib/i18n/config';
 import {
+  DEFAULT_LANGUAGE_KEY,
   LANGUAGE_STORAGE_KEY,
-  zAvailableLanguages,
+  resolveSupportedLanguage,
+  type LanguageKey,
 } from '@/lib/i18n/constants';
+import { reportError } from '@/lib/report-error';
 
 const initI18n = async () => {
-  const language = await AsyncStorage.getItem(LANGUAGE_STORAGE_KEY);
+  let language: LanguageKey = DEFAULT_LANGUAGE_KEY;
 
-  i18n
-    .use(initReactI18next)
-    .init(
-      i18nConfig(
-        zAvailableLanguages().parse(language ?? getLocales()[0]?.languageCode)
-      )
+  try {
+    const storedLanguage = await AsyncStorage.getItem(LANGUAGE_STORAGE_KEY);
+    const deviceLocale = getLocales()[0];
+    language = resolveSupportedLanguage(
+      storedLanguage ?? deviceLocale?.languageTag ?? deviceLocale?.languageCode
     );
+  } catch (error) {
+    reportError(error);
+    language = DEFAULT_LANGUAGE_KEY;
+  }
+
+  try {
+    await i18n.use(initReactI18next).init(i18nConfig(language));
+    dayjs.locale(language);
+  } catch (error) {
+    reportError(error);
+    await i18n.use(initReactI18next).init(i18nConfig(DEFAULT_LANGUAGE_KEY));
+    dayjs.locale(DEFAULT_LANGUAGE_KEY);
+  }
 };
 
-initI18n();
+void initI18n().catch((error: unknown) => {
+  reportError(error);
+  void i18n.use(initReactI18next).init(i18nConfig(DEFAULT_LANGUAGE_KEY));
+});
 
 export const syncLanguage = (langKey: string) => {
   dayjs.locale(langKey);

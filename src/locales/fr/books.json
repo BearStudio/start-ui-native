@@ -7,6 +7,10 @@
     "byCapitalized": "Par"
   },
   "list": {
-    "empty": "Aucun livre disponible"
+    "empty": "Aucun livre disponible",
+    "error": "Impossible de charger les livres"
+  },
+  "detail": {
+    "error": "Impossible de charger ce livre"
   }
 }

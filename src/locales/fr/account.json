@@ -1,6 +1,8 @@
 {
   "user": {
     "signOut": "Déconnexion",
+    "loadError": "Impossible de charger votre compte",
+    "notLogged": "Vous n'êtes pas connecté",
     "name": "Nom",
     "email": "Email",
     "updateName": {

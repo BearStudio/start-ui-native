@@ -15,5 +15,13 @@
       "system": "Système (auto)"
     },
     "label": "Thème"
+  },
+  "errorState": {
+    "title": "Une erreur est survenue",
+    "description": "Impossible de charger ce contenu.",
+    "retry": "Réessayer"
+  },
+  "emptyState": {
+    "title": "Rien à afficher pour le moment"
   }
 }

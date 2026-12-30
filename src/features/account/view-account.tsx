@@ -6,6 +6,7 @@ import { toast } from 'sonner-native';
 import z from 'zod';
 
 import { useDisclosure } from '@/hooks/use-disclosure';
+import { useRefreshOnFocus } from '@/hooks/use-refresh-on-focus';
 import { useAppForm } from '@/lib/tanstack-form/config';
 
 import { IconEdit3, IconLogOut } from '@/components/icons/generated';
@@ -15,6 +16,8 @@ import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { Button } from '@/components/ui/button';
 import { Card, CardBody, CardHeader, CardTitle } from '@/components/ui/card';
 import { Divider } from '@/components/ui/divider';
+import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import { FullLoader } from '@/components/ui/full-loader';
 import { LocaleSwitcher } from '@/components/ui/locale-switcher';
 import { Text } from '@/components/ui/text';
@@ -28,6 +31,7 @@ export const ViewAccount = () => {
   const session = authClient.useSession();
   const queryClient = useQueryClient();
   const { t } = useTranslation(['account', 'auth']);
+  useRefreshOnFocus();
 
   const signoutSheet = useDisclosure();
   const updateNameSheet = useDisclosure();
@@ -77,8 +81,17 @@ export const ViewAccount = () => {
           <View className="flex md:flex-1">
             {ui
               .match('pending', () => <FullLoader />)
-              .match('error', () => <></>)
-              .match('not-logged', () => <></>)
+              .match('error', () => (
+                <ErrorState
+                  title={t('account:user.loadError')}
+                  onRetry={() => {
+                    void session.refetch();
+                  }}
+                />
+              ))
+              .match('not-logged', () => (
+                <EmptyState title={t('account:user.notLogged')} />
+              ))
               .match('default', ({ data }) => (
                 <Card>
                   <CardHeader>

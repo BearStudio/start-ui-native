@@ -3,10 +3,12 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { useRefreshOnFocus } from '@/hooks/use-refresh-on-focus';
 import { api } from '@/lib/hey-api/api';
 
 import { Card, CardBody } from '@/components/ui/card';
 import { Divider } from '@/components/ui/divider';
+import { ErrorState } from '@/components/ui/error-state';
 import { FullLoader } from '@/components/ui/full-loader';
 import { Text } from '@/components/ui/text';
 
@@ -15,6 +17,7 @@ import { ViewSafeScrollContent } from '@/layout/view-safe-scroll-content';
 
 export const ViewBook = (props: { bookId: string }) => {
   const { t } = useTranslation(['books']);
+  useRefreshOnFocus();
 
   const book = useQuery(api.bookGetByIdOptions({ path: { id: props.bookId } }));
 
@@ -31,7 +34,14 @@ export const ViewBook = (props: { bookId: string }) => {
     <ViewSafeScrollContent withHeader>
       {ui
         .match('pending', () => <FullLoader />)
-        .match('error', () => <></>)
+        .match('error', () => (
+          <ErrorState
+            title={t('books:detail.error')}
+            onRetry={() => {
+              void book.refetch();
+            }}
+          />
+        ))
         .match('default', ({ data }) => (
           <View className="flex-col gap-4 md:flex-row md:items-start">
             <View className="md:flex-1">

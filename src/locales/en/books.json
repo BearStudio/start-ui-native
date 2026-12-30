@@ -7,6 +7,10 @@
     "byCapitalized": "By"
   },
   "list": {
-    "empty": "There are no books"
+    "empty": "There are no books",
+    "error": "We couldn't load the books"
+  },
+  "detail": {
+    "error": "We couldn't load this book"
   }
 }

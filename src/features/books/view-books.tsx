@@ -4,13 +4,15 @@ import { Link } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, View } from 'react-native';
 
+import { useRefreshOnFocus } from '@/hooks/use-refresh-on-focus';
 import { api } from '@/lib/hey-api/api';
 import type { BookGetAllResponse } from '@/lib/hey-api/generated';
 import { useResponsiveValue } from '@/lib/responsive';
 
+import { EmptyState } from '@/components/ui/empty-state';
+import { ErrorState } from '@/components/ui/error-state';
 import { List } from '@/components/ui/list';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Text } from '@/components/ui/text';
 
 import {
   BOOK_COVER_ASPECT_RATIO,
@@ -27,6 +29,7 @@ const BOOKS_NUM_COLUMNS = {
 export const ViewBooks = () => {
   const { t } = useTranslation(['books']);
   const numColumns = useResponsiveValue(BOOKS_NUM_COLUMNS);
+  useRefreshOnFocus();
 
   const books = useInfiniteQuery({
     ...api.bookGetAllInfiniteOptions(),
@@ -69,12 +72,15 @@ export const ViewBooks = () => {
             )}
           </View>
         ))
-        .match('error', () => <></>)
-        .match('empty', () => (
-          <View className="px-safe-offset-4 pb-safe md:px-safe-offset-6">
-            <Text>{t('books:list.empty')}</Text>
-          </View>
+        .match('error', () => (
+          <ErrorState
+            title={t('books:list.error')}
+            onRetry={() => {
+              void books.refetch();
+            }}
+          />
         ))
+        .match('empty', () => <EmptyState title={t('books:list.empty')} />)
         .match('default', ({ data }) => (
           <List
             data={data}
