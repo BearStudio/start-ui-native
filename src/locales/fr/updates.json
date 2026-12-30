@@ -1,6 +1,6 @@
 {
-  "title": "Mise à jour prête",
-  "description": "Redémarrez l'application pour profiter de la dernière version.",
+  "title": "Nouvelle version disponible",
+  "description": "Redémarrez l'application pour la mettre à jour.",
   "restart": "Redémarrer",
   "later": "Plus tard",
   "error": "La mise à jour n'a pas pu être appliquée. Fermez puis rouvrez l'application."

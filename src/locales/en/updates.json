@@ -1,6 +1,6 @@
 {
-  "title": "Update ready",
-  "description": "Restart the app to get the latest version.",
+  "title": "New version available",
+  "description": "Restart the app to update.",
   "restart": "Restart",
   "later": "Later",
   "error": "The update could not be applied. Close and reopen the app."
