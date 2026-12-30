@@ -113,7 +113,7 @@ export const ViewBooks = () => {
               </Link>
             )}
             onEndReached={() => {
-              if (!books.hasNextPage) {
+              if (!books.hasNextPage || books.isFetchingNextPage) {
                 return;
               }
               books.fetchNextPage();
