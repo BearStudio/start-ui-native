@@ -15,7 +15,7 @@ It represents our team's up-to-date stack that we use when creating native apps 
 
 # Requirements
 
-- [Node.js](https://nodejs.org) >= 22
+- [Node.js](https://nodejs.org) >= 24.3
 - [pnpm](https://pnpm.io/)
 
 # Getting Started

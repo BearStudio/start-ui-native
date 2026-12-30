@@ -7,9 +7,43 @@
   "trailingComma": "es5",
   "arrowParens": "always",
   "endOfLine": "lf",
+  "sortImports": {
+    "internalPattern": ["@/"],
+    "newlinesBetween": true,
+    "sortSideEffects": true,
+    "customGroups": [
+      {
+        "groupName": "alias-lib-hooks",
+        "elementNamePattern": ["@/lib", "@/lib/**", "@/hooks", "@/hooks/**"]
+      },
+      {
+        "groupName": "alias-data",
+        "elementNamePattern": ["@/data", "@/data/**"]
+      },
+      {
+        "groupName": "alias-components",
+        "elementNamePattern": ["@/components", "@/components/**"]
+      },
+      {
+        "groupName": "alias-types",
+        "elementNamePattern": ["@/types", "@/types/**"]
+      }
+    ],
+    "groups": [
+      ["builtin", "external", "side_effect"],
+      ["style", "side_effect_style"],
+      "alias-lib-hooks",
+      "alias-data",
+      "alias-components",
+      "internal",
+      ["parent", "sibling", "index"],
+      "alias-types",
+      "unknown"
+    ]
+  },
   "sortTailwindcss": {
     "stylesheet": "./src/app.css",
-    "functions": ["cn", "tv"]
+    "functions": ["cn", "cva"]
   },
   "ignorePatterns": [
     "node_modules",
@@ -22,6 +56,7 @@
     "**/*.mdx",
     ".env*",
     "src/lib/hey-api/generated",
-    "src/uniwind-types.d.ts"
+    "src/uniwind-types.d.ts",
+    ".rnstorybook/storybook.requires.ts"
   ]
 }

@@ -44,10 +44,10 @@
     "build:production:android": "APP_ENV=production expo prebuild --clean && expo run:android --variant release",
     "build:production:ios": "APP_ENV=production expo prebuild --clean && expo run:ios --configuration Release",
     "format": "oxfmt",
-    "lint": "run-p lint:*",
+    "lint": "oxlint --fix . && tsc --noEmit",
     "lint:oxlint": "oxlint --fix .",
     "lint:ts": "tsc --noEmit",
-    "gen:api": "dotenv -- pnpm exec openapi-ts -f ./src/lib/hey-api/config.ts",
+    "gen:api": "node --env-file-if-exists=.env ./node_modules/@hey-api/openapi-ts/bin/run.js -f ./src/lib/hey-api/config.ts",
     "gen:icons": "svgr --config-file src/components/icons/svgr.config.cjs src/components/icons/svg-sources && oxfmt src/components/icons/generated",
     "android": "expo run:android",
     "ios": "expo run:ios"
@@ -124,22 +124,19 @@
     "@storybook/react-native": "11.0.1",
     "@svgr/cli": "8.1.0",
     "@tanstack/eslint-plugin-query": "5.108.9",
-    "@types/node": "25.9.13",
+    "@types/node": "24.19.5",
     "@types/react": "19.3.0",
-    "dotenv-cli": "11.1.0",
-    "eslint-plugin-simple-import-sort": "14.0.0",
     "eslint-plugin-sonarjs": "4.2.3",
     "eslint-plugin-storybook": "11.1.0",
     "expo-device-hub": "0.29.0",
     "lefthook": "2.3.3",
-    "npm-run-all": "4.1.5",
     "oxfmt": "0.84.0",
     "oxlint": "1.99.0",
     "storybook": "11.1.0",
     "typescript": "7.1.2"
   },
   "engines": {
-    "node": ">=22.13"
+    "node": ">=24.3"
   },
   "expo": {
     "install": {
