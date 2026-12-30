@@ -60,10 +60,9 @@ export const ViewAccount = () => {
   };
 
   const ui = getUiState((set) => {
-    if (session.isPending) return set('pending');
-    if (session.error) return set('error', { error: session.error });
-
-    if (!session.data) return set('not-logged');
+    // Without a session, the logged layout replaces this screen. When only a
+    // refresh fails, keep showing the account (and sign out).
+    if (!session.data) return set('pending');
 
     return set('default', {
       data: session.data,
@@ -77,8 +76,6 @@ export const ViewAccount = () => {
           <View className="flex md:flex-1">
             {ui
               .match('pending', () => <FullLoader />)
-              .match('error', () => <></>)
-              .match('not-logged', () => <></>)
               .match('default', ({ data }) => (
                 <Card>
                   <CardHeader>
@@ -125,7 +122,7 @@ export const ViewAccount = () => {
                         >
                           <Icon
                             icon={IconLogOut}
-                            className="size-5 text-destructive-foreground"
+                            className="text-destructive-foreground size-5"
                           />
                           <Button.Text>
                             {t('auth:signOut.confirm.signOut')}

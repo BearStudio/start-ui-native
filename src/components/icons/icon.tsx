@@ -3,20 +3,22 @@ import { useResolveClassNames } from 'uniwind';
 
 import { cn } from '@/lib/tailwind/utils';
 
+export type IconComponentType = React.ComponentType<
+  {
+    style?: StyleProp<ExplicitAny>;
+    width?: number;
+    height?: number;
+  } & Record<string, unknown>
+>;
+
 type IconProps = {
-  icon: React.ComponentType<
-    {
-      style?: StyleProp<ExplicitAny>;
-      width?: number;
-      height?: number;
-    } & Record<string, unknown>
-  >;
+  icon: IconComponentType;
   className?: string;
 };
 
 export const Icon = ({ icon: IconComponent, className }: IconProps) => {
   const resolved = useResolveClassNames(
-    cn('size-4 text-foreground', className)
+    cn('text-foreground size-4', className)
   ) as ViewStyle;
 
   const { width, height, ...style } = resolved;

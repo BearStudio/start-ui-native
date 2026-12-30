@@ -13,5 +13,8 @@
   "notFound": {
     "title": "Cette page n'existe pas 🤔",
     "backInSafety": "Retourner en lieu sûr"
+  },
+  "errorBoundary": {
+    "description": "Une erreur inattendue s'est produite. Vous pouvez réessayer."
   }
 }

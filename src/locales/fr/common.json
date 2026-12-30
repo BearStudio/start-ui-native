@@ -15,5 +15,10 @@
       "system": "Système (auto)"
     },
     "label": "Thème"
+  },
+  "errorState": {
+    "title": "Une erreur est survenue",
+    "description": "Vérifiez votre connexion et réessayez.",
+    "retry": "Réessayer"
   }
 }

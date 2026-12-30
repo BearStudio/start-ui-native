@@ -1,12 +1,14 @@
 import { InitOptions } from 'i18next';
 
-import { DEFAULT_LANGUAGE_KEY, DEFAULT_NAMESPACE } from '@/lib/i18n/constants';
+import {
+  DEFAULT_LANGUAGE_KEY,
+  DEFAULT_NAMESPACE,
+  type LanguageKey,
+} from '@/lib/i18n/constants';
 
 import locales from '@/locales';
 
-export const i18nConfig = (
-  language: keyof typeof locales | undefined
-): InitOptions => ({
+export const i18nConfig = (language: LanguageKey): InitOptions => ({
   defaultNS: DEFAULT_NAMESPACE,
   ns: Object.keys(locales[DEFAULT_LANGUAGE_KEY]),
   lng: language,

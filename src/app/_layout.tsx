@@ -24,6 +24,8 @@ import { SplashScreenManager } from '@/layout/splash-screen-manager';
 // SplashScreen hide management in splash-screen-manager.tsx
 SplashScreen.preventAutoHideAsync();
 
+export { RootErrorFallback as ErrorBoundary } from '@/features/error/error-fallback';
+
 export default function RootLayout() {
   useThemeSync();
   const themedStyle = useThemedStyle();
@@ -37,7 +39,7 @@ export default function RootLayout() {
       >
         <ThemeProvider value={themedStyle.navigationTheme}>
           <GestureHandlerRootView style={{ flex: 1 }}>
-            <View className="flex-1 bg-background">
+            <View className="bg-background flex-1">
               <ThemedStatusBar />
               <SplashScreenManager>
                 <Slot />
