@@ -11,12 +11,17 @@ permissions:
   contents: read
   pull-requests: write
 
+# Only the latest commit of a PR needs a preview
+concurrency:
+  group: eas-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   preview:
     runs-on: ubuntu-latest
     env:
-      # Staging bundle identifiers; preview uses the EAS "preview" environment for secrets.
-      APP_ENV: staging
+      # Same config as the development client: the runtime version must match to open the preview.
+      APP_ENV: development
     steps:
       - name: 🏗 Setup repo
         uses: actions/checkout@v4
@@ -47,6 +52,6 @@ jobs:
           command: >-
             eas update --auto
             --branch ${{ github.event.pull_request.head.ref }}
-            --environment preview
-            --message "PR #${{ github.event.pull_request.number }} (${{ github.sha }})"
+            --environment development
+            --message "PR #${{ github.event.pull_request.number }} (${{ github.event.pull_request.head.sha }})"
             --non-interactive

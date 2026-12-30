@@ -13,7 +13,27 @@ const SCHEME = 'start-ui-native';
 
 // ─── Env-based config ───────────────────────────────────────────────────────
 type AppEnv = 'development' | 'staging' | 'production' | 'storybook';
-const APP_ENV = (process.env.APP_ENV ?? 'production') as AppEnv;
+
+const getAppEnv = (value: string | undefined): AppEnv => {
+  switch (value) {
+    case undefined:
+    case '':
+      return 'production';
+    // EAS has no built-in "staging" environment, "preview" is its equivalent
+    case 'preview':
+      return 'staging';
+    case 'development':
+    case 'staging':
+    case 'production':
+    case 'storybook':
+      return value;
+    default:
+      // Falling back to production would publish with the wrong app identifiers
+      throw new Error(`Unknown APP_ENV "${value}"`);
+  }
+};
+
+const APP_ENV = getAppEnv(process.env.APP_ENV);
 
 const getDynamicAppConfig = (environment?: AppEnv) => {
   switch (environment) {
