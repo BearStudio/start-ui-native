@@ -28,17 +28,12 @@ trustPolicy: no-downgrade
 overrides:
   # 0.7.x / 1.0.x lack npm provenance (TRUST_DOWNGRADE false positive); 2.0.x is API-compatible.
   ua-parser-js: 2.0.10
-  # openapi-ts still uses the TypeScript 6 JS compiler API (ts.factory / SyntaxKind).
-  # Drop once hey-api supports native TS 7: https://github.com/hey-api/hey-api/issues/3182
-  # Pair with .pnpmfile.cjs: parent>child overrides do not re-bind a peer already
-  # satisfied by the workspace root (typescript@7.1.2 matches `>=6.0.0`).
-  '@hey-api/openapi-ts>typescript': npm:@typescript/typescript6@6.0.2
 trustPolicyExclude:
-  # Backports of the CVE-2022-25883 (ReDoS) fix on the 5.x/6.x lines: signed by
+  # Backports of the CVE-2022-25883 (ReDoS) fix on the 6.x line: signed by
   # the npm registry but without SLSA provenance attestation, unlike the 7.x
   # releases published earlier → `no-downgrade` false positive. Canonical npm package (npm/node-semver),
-  # 5.7.2 and 6.3.1 published on the same day (2023-07-10) by the npm team.
-  - 'semver@5.7.2 || 6.3.1'
+  # published on 2023-07-10 by the npm team.
+  - 'semver@6.3.1'
 allowBuilds:
   esbuild: true
   lefthook: true

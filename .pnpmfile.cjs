@@ -5,7 +5,7 @@
  * pnpm parent>child overrides do not re-bind a peer already satisfied by the
  * workspace root (typescript@7.1.2 matches `>=6.0.0`). Drop the peer and pin
  * typescript as a real dependency so only this package gets TS 6.
- * Remove with the workspace override once https://github.com/hey-api/hey-api/issues/3182 ships.
+ * Remove this file once https://github.com/hey-api/hey-api/issues/3182 ships.
  *
  * @param {Record<string, unknown>} pkg
  */
