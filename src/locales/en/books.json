@@ -8,9 +8,12 @@
   },
   "list": {
     "empty": "There are no books",
-    "error": "We couldn't load the books"
+    "emptyDescription": "When books are added, they will show up here.",
+    "error": "We couldn't load the books",
+    "errorDescription": "Check your connection and try again."
   },
   "detail": {
-    "error": "We couldn't load this book"
+    "error": "We couldn't load this book",
+    "errorDescription": "Check your connection and try again."
   }
 }

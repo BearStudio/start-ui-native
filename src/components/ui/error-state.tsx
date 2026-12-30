@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 
 import { cn } from '@/lib/tailwind/utils';
 
@@ -36,9 +36,13 @@ export function ErrorState({
       <Text className="text-center text-lg font-semibold">
         {title ?? t('common:errorState.title')}
       </Text>
-      <Text className="text-center" variant="muted">
-        {description ?? t('common:errorState.description')}
-      </Text>
+      <View className="max-h-48 w-full">
+        <ScrollView nestedScrollEnabled keyboardShouldPersistTaps="handled">
+          <Text className="text-center" variant="muted">
+            {description ?? t('common:errorState.description')}
+          </Text>
+        </ScrollView>
+      </View>
       {onRetry ? (
         <Button onPress={onRetry} variant="outline">
           <Icon icon={IconRefreshCw} />

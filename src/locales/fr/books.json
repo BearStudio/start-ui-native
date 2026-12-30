@@ -8,9 +8,12 @@
   },
   "list": {
     "empty": "Aucun livre disponible",
-    "error": "Impossible de charger les livres"
+    "emptyDescription": "Les livres apparaîtront ici une fois ajoutés.",
+    "error": "Impossible de charger les livres",
+    "errorDescription": "Vérifiez votre connexion et réessayez."
   },
   "detail": {
-    "error": "Impossible de charger ce livre"
+    "error": "Impossible de charger ce livre",
+    "errorDescription": "Vérifiez votre connexion et réessayez."
   }
 }

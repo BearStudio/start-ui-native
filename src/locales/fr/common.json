@@ -18,10 +18,11 @@
   },
   "errorState": {
     "title": "Une erreur est survenue",
-    "description": "Impossible de charger ce contenu.",
+    "description": "Vérifiez votre connexion et réessayez.",
     "retry": "Réessayer"
   },
   "emptyState": {
-    "title": "Rien à afficher pour le moment"
+    "title": "Rien à afficher pour le moment",
+    "description": "Il n'y a rien à afficher pour l'instant."
   }
 }

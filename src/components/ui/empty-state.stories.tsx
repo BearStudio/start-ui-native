@@ -11,7 +11,7 @@ const meta: Meta<typeof EmptyState> = {
   },
   args: {
     title: 'Nothing here yet',
-    description: "There's no content to show.",
+    description: "There's nothing to show right now.",
   },
   decorators: [
     (Story) => (

@@ -9,6 +9,7 @@ import { api } from '@/lib/hey-api/api';
 import type { BookGetAllResponse } from '@/lib/hey-api/generated';
 import { useResponsiveValue } from '@/lib/responsive';
 
+import { IconBookOpenFill } from '@/components/icons/generated';
 import { EmptyState } from '@/components/ui/empty-state';
 import { ErrorState } from '@/components/ui/error-state';
 import { List } from '@/components/ui/list';
@@ -75,12 +76,19 @@ export const ViewBooks = () => {
         .match('error', () => (
           <ErrorState
             title={t('books:list.error')}
+            description={t('books:list.errorDescription')}
             onRetry={() => {
               void books.refetch();
             }}
           />
         ))
-        .match('empty', () => <EmptyState title={t('books:list.empty')} />)
+        .match('empty', () => (
+          <EmptyState
+            icon={IconBookOpenFill}
+            title={t('books:list.empty')}
+            description={t('books:list.emptyDescription')}
+          />
+        ))
         .match('default', ({ data }) => (
           <List
             data={data}

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { View, type StyleProp } from 'react-native';
 
 import { cn } from '@/lib/tailwind/utils';
 
@@ -8,9 +8,18 @@ import { Icon } from '@/components/icons/icon';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 
+type EmptyStateIcon = React.ComponentType<
+  {
+    style?: StyleProp<ExplicitAny>;
+    width?: number;
+    height?: number;
+  } & Record<string, unknown>
+>;
+
 type EmptyStateProps = {
   title?: string;
   description?: string;
+  icon?: EmptyStateIcon;
   actionLabel?: string;
   onAction?: () => void;
   className?: string;
@@ -19,6 +28,7 @@ type EmptyStateProps = {
 export function EmptyState({
   title,
   description,
+  icon = IconFolder,
   actionLabel,
   onAction,
   className,
@@ -32,15 +42,13 @@ export function EmptyState({
         className
       )}
     >
-      <Icon icon={IconFolder} className="size-10 text-muted-foreground" />
+      <Icon icon={icon} className="size-10 text-muted-foreground" />
       <Text className="text-center text-lg font-semibold">
         {title ?? t('common:emptyState.title')}
       </Text>
-      {description ? (
-        <Text className="text-center" variant="muted">
-          {description}
-        </Text>
-      ) : null}
+      <Text className="text-center" variant="muted">
+        {description ?? t('common:emptyState.description')}
+      </Text>
       {onAction && actionLabel ? (
         <Button onPress={onAction} variant="outline">
           {actionLabel}

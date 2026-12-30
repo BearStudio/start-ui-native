@@ -37,6 +37,7 @@ export const ViewBook = (props: { bookId: string }) => {
         .match('error', () => (
           <ErrorState
             title={t('books:detail.error')}
+            description={t('books:detail.errorDescription')}
             onRetry={() => {
               void book.refetch();
             }}

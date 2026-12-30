@@ -12,7 +12,7 @@ const meta: Meta<typeof ErrorState> = {
   },
   args: {
     title: 'Something went wrong',
-    description: "We couldn't load this content.",
+    description: 'Check your connection and try again.',
     retryLabel: 'Try again',
   },
   decorators: [

@@ -18,10 +18,11 @@
   },
   "errorState": {
     "title": "Something went wrong",
-    "description": "We couldn't load this content.",
+    "description": "Check your connection and try again.",
     "retry": "Try again"
   },
   "emptyState": {
-    "title": "Nothing here yet"
+    "title": "Nothing here yet",
+    "description": "There's nothing to show right now."
   }
 }
