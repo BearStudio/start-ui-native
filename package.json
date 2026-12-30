@@ -135,8 +135,9 @@
     "typescript": "7.1.2"
   },
   "engines": {
-    "node": ">=24.3"
+    "node": "^22.18.0 || ^24.3.0 || >=26.0.0"
   },
+  "packageManager": "pnpm@10.34.10",
   "expo": {
     "install": {
       "exclude": [
