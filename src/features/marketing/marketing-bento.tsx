@@ -44,7 +44,7 @@ const MarketingTile = ({
 
 export const MarketingBento = ({ className }: { className?: string }) => (
   <View className={cn('gap-2', className)}>
-    <Text className="text-muted-foreground text-center text-2xs">
+    <Text className="text-center text-2xs text-muted-foreground">
       Shameless plug 😅 Remember that 🚀 Start UI is free and Open Source 😉
     </Text>
     <View className="flex-row gap-2">

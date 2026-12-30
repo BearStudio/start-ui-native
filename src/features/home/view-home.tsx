@@ -23,10 +23,10 @@ export const ViewHome = () => {
       <View className="flex flex-1 flex-col gap-8 md:flex-row md:items-center">
         <View className="flex md:flex-1">
           <View className="gap-2">
-            <Text className="text-accent-foreground text-xl font-bold">
+            <Text className="text-xl font-bold text-accent-foreground">
               {t('home:welcome.title')}
             </Text>
-            <Text className="text-muted-foreground font-medium">
+            <Text className="font-medium text-muted-foreground">
               {t('home:welcome.description')}
             </Text>
           </View>

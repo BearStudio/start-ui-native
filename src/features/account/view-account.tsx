@@ -125,7 +125,7 @@ export const ViewAccount = () => {
                         >
                           <Icon
                             icon={IconLogOut}
-                            className="text-destructive-foreground size-5"
+                            className="size-5 text-destructive-foreground"
                           />
                           <Button.Text>
                             {t('auth:signOut.confirm.signOut')}

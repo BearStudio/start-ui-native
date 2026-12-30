@@ -37,7 +37,7 @@ export default function RootLayout() {
       >
         <ThemeProvider value={themedStyle.navigationTheme}>
           <GestureHandlerRootView style={{ flex: 1 }}>
-            <View className="bg-background flex-1">
+            <View className="flex-1 bg-background">
               <ThemedStatusBar />
               <SplashScreenManager>
                 <Slot />

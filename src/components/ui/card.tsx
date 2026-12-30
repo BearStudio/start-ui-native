@@ -4,7 +4,7 @@ import { Text } from '@/components/ui/text';
 
 export const Card = (props: ViewProps) => {
   return (
-    <View className="border-border bg-card rounded-md border" {...props} />
+    <View className="rounded-md border border-border bg-card" {...props} />
   );
 };
 

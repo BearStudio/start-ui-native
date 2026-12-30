@@ -35,11 +35,11 @@ export const AppOnboardingScreenWelcome = () => {
 
   return (
     <OnboardingScreenContainer>
-      <Text className="text-primary text-xl">
+      <Text className="text-xl text-primary">
         {t('appOnboarding:welcome.title')}
       </Text>
-      <Text className="text-primary text-6xl font-bold">Start UI</Text>
-      <Text className="text-primary text-6xl font-bold">Native</Text>
+      <Text className="text-6xl font-bold text-primary">Start UI</Text>
+      <Text className="text-6xl font-bold text-primary">Native</Text>
     </OnboardingScreenContainer>
   );
 };
@@ -59,10 +59,10 @@ export const AppOnboardingScreenFeatures = () => {
     <OnboardingScreenContainer>
       <View className="gap-4">
         <View>
-          <Text className="text-primary text-4xl font-bold">
+          <Text className="text-4xl font-bold text-primary">
             {t('appOnboarding:features.titleOne')}
           </Text>
-          <Text className="text-primary text-4xl font-bold">
+          <Text className="text-4xl font-bold text-primary">
             {t('appOnboarding:features.titleTwo')}
           </Text>
         </View>
