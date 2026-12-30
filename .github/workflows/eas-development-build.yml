@@ -34,4 +34,4 @@ jobs:
         run: pnpm install
 
       - name: 🚀 Build development client
-        run: eas build --profile development --non-interactive
+        run: eas build --profile development --platform all --non-interactive

@@ -7,9 +7,22 @@ env:
   EXPO_PUBLIC_OBSERVE_ENABLED: ${{ vars.OBSERVE_ENABLED }}
 
 on: [pull_request]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+# Only the latest commit of a PR needs a preview
+concurrency:
+  group: eas-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   preview:
     runs-on: ubuntu-latest
+    env:
+      # Same config as the development client: the runtime version must match to open the preview.
+      APP_ENV: development
     steps:
       - name: 🏗 Setup repo
         uses: actions/checkout@v4
@@ -36,5 +49,9 @@ jobs:
         uses: expo/expo-github-action/preview@v8
         with:
           # `github.event.pull_request.head.ref` is only available on `pull_request` triggers.
-          # Use your own, or keep the automatically inferred branch name from `--auto`, when using different triggers.
-          command: eas update --auto --branch ${{ github.event.pull_request.head.ref }}
+          # Use your own branch name when using different triggers.
+          command: >-
+            eas update
+            --branch ${{ github.event.pull_request.head.ref }}
+            --environment development
+            --message "PR #${{ github.event.pull_request.number }} (${{ github.event.pull_request.head.sha }})"

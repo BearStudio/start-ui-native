@@ -12,11 +12,16 @@ const PACKAGE_NAME = 'com.bearstudio.startuinative';
 const SCHEME = 'start-ui-native';
 
 // ─── Env-based config ───────────────────────────────────────────────────────
-type AppEnv = 'development' | 'staging' | 'production' | 'storybook';
-const APP_ENV = (process.env.APP_ENV ?? 'production') as AppEnv;
+type AppEnv =
+  | 'development'
+  | 'staging'
+  | 'preview'
+  | 'production'
+  | 'storybook';
+const APP_ENV = (process.env.APP_ENV || 'production') as AppEnv;
 const OBSERVE_ENABLED = process.env.EXPO_PUBLIC_OBSERVE_ENABLED === 'true';
 
-const getDynamicAppConfig = (environment?: AppEnv) => {
+const getDynamicAppConfig = (environment: AppEnv) => {
   switch (environment) {
     case 'development':
       return {
@@ -37,6 +42,7 @@ const getDynamicAppConfig = (environment?: AppEnv) => {
         scheme: `${SCHEME}-development`,
       };
     case 'staging':
+    case 'preview': // EAS has no built-in "staging" environment, this is its equivalent
       return {
         name: 'StartUINativeStaging',
         displayName: `${APP_NAME} [Staging]`,
@@ -67,7 +73,6 @@ const getDynamicAppConfig = (environment?: AppEnv) => {
         scheme: `${SCHEME}-storybook`,
       };
     case 'production':
-    default:
       return {
         name: APP_NAME,
         displayName: undefined,
@@ -81,6 +86,9 @@ const getDynamicAppConfig = (environment?: AppEnv) => {
         },
         scheme: SCHEME,
       };
+    default:
+      // Falling back to production would publish with the wrong app identifiers
+      throw new Error(`Unknown APP_ENV "${environment}"`);
   }
 };
 

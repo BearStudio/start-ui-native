@@ -18,10 +18,24 @@ on:
           - development
           - staging
           - production
+      message:
+        description: Update message (defaults to the commit message)
+        required: false
+        type: string
+
+permissions:
+  contents: read
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    env:
+      CHANNEL: ${{ inputs.channel }}
+      MESSAGE: ${{ inputs.message }}
+      # Must match the build profile, otherwise the runtime version differs and no build gets the update
+      APP_ENV: ${{ inputs.channel }}
+      # EAS has no built-in "staging" environment, "preview" is its equivalent
+      EAS_ENVIRONMENT: ${{ inputs.channel == 'staging' && 'preview' || inputs.channel }}
     steps:
       - name: 🏗 Setup repo
         uses: actions/checkout@v5
@@ -45,4 +59,9 @@ jobs:
         run: pnpm install
 
       - name: 🚀 Publish update
-        run: eas update --branch ${{ github.event.inputs.channel }} --non-interactive
+        run: >-
+          eas update
+          --branch "$CHANNEL"
+          --environment "$EAS_ENVIRONMENT"
+          --message "${MESSAGE:-$(git log -1 --pretty=%s)}"
+          --non-interactive

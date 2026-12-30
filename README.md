@@ -10,9 +10,6 @@ It represents our team's up-to-date stack that we use when creating native apps 
 
 [⚙️ Node.js](https://nodejs.org), [🟦 TypeScript](https://www.typescriptlang.org/), [⚛️ React](https://react.dev/), [📱 React Native](https://reactnative.dev/), [🚀 Expo SDK 58](https://docs.expo.dev/), [🔐 Better Auth](https://www.better-auth.com/), [🖌️ Uniwind](https://uniwind.dev), [🧱 React Native Reusables](https://reactnativereusables.com), [🌴 Tanstack Form](https://tanstack.com/form/), [🌴 Tanstack Query](https://tanstack.com/query/), [👋 Hey API](https://heyapi.dev/)
 
-> [!NOTE]
-> OTA updates use `runtimeVersion: { policy: 'fingerprint' }` (balanced preset). New native binaries are required when the fingerprint changes.
-
 # Requirements
 
 - [Node.js](https://nodejs.org) 24 (see `.nvmrc`; 22.18+ also works)
@@ -44,7 +41,7 @@ EXPO_PUBLIC_BASE_URL # Base URL of your server, useful if you are using Start UI
 
 # OPTIONAL TO OVERRIDE
 EXPO_PUBLIC_AUTH_URL # Better-auth url (default `${EXPO_PUBLIC_BASE_URL}/api/auth`)
-EXPO_PUBLIC_OPENAPI_URL # OpenAPI contract URL (default `${EXPO_PUBLIC_BASE_URL}/openapi/app/schema`)
+EXPO_PUBLIC_OPENAPI_URL # OpenAPI contract URL (default `${EXPO_PUBLIC_BASE_URL}/api/openapi/app/schema`)
 EXPO_PUBLIC_OBSERVE_ENABLED # `true` to enable Expo Observe metrics and error reporting (default disabled)
 ```
 
@@ -189,7 +186,7 @@ Add at **Settings → Secrets and variables → Actions → Variables**:
 | ---------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------- |
 | `API_URL`        | Base URL of your API server                                                          | EAS builds, preview, update, code quality, prepare-production |
 | `AUTH_URL`       | Better Auth URL (e.g. `https://your-api.com/api/auth`)                               | EAS builds, preview, update, code quality, prepare-production |
-| `OPENAPI_URL`    | OpenAPI schema URL (e.g. `https://your-api.com/openapi/app/schema`)                  | EAS builds, preview, update, code quality, prepare-production |
+| `OPENAPI_URL`    | OpenAPI schema URL (e.g. `https://your-api.com/api/openapi/app/schema`)              | EAS builds, preview, update, code quality, prepare-production |
 | `OBSERVE_ENABLED` | `true` to enable Expo Observe (optional, disabled by default)                        | EAS builds, preview, update, prepare-production               |
 | `ASC_API_KEY_ID` | App Store Connect API Key ID (e.g. `H3KZ2V5L32`) for the Release Production workflow | prepare-production                                            |
 
@@ -233,17 +230,42 @@ For the **Release Production** workflow, also configure `eas.json` submit.produc
 | **production**  | Store build (auto-increments, submitted via Release Production workflow) |
 
 
-# EAS Preview
+# Over-the-air (OTA) updates
 
-To be able to use previews on PR, you have to setup your project with EAS
+JavaScript-only changes can be shipped with [EAS Update](https://docs.expo.dev/eas-update/introduction/), without a new store release.
 
-1. Configure [GitHub variables and secrets](#github-repository-configuration) (see above)
-2. Setup Expo project: [https://expo.dev/](https://expo.dev/)
-  - Create your project
-    - Get project's id
-    - Set as `EAS_PROJECT_ID` in `app.config.ts`
-3. Setup eas
-  - `eas login`
-    - `eas init --id {projectid}`
-    - `eas update:configure`
+The app downloads updates in the background, on launch and when it comes back to the foreground, then shows a toast offering to restart. If the toast is dismissed, the update is applied on the next launch. This is disabled in development and in Expo Go. When an update is running, its id is displayed after the app version (sign-in and account screens).
 
+> [!IMPORTANT]
+> The app uses `runtimeVersion: { policy: 'fingerprint' }`: a build only receives updates published with the same native dependencies **and** the same `APP_ENV`. When the native side changes, a new build is required.
+
+## Setup
+
+1. Create your project on [expo.dev](https://expo.dev), then set `EAS_PROJECT_ID`, `PROJECT_SLUG` and `OWNER` in `app.config.ts`
+2. Link it with `eas login` then `eas init --id <projectId>`
+3. Configure the [GitHub variables and secrets](#github-repository-configuration)
+4. Set the [EAS environment variables](https://docs.expo.dev/eas/environment-variables/) for `development`, `preview` and `production`. They take precedence over the GitHub variables when publishing an update:
+
+```bash
+eas env:set production --name EXPO_PUBLIC_BASE_URL --value https://your-api.com --visibility plaintext
+```
+
+   `APP_ENV` is not needed there, `eas.json` and the workflows already set it.
+
+5. Create a build for each channel you want to update, with the **EAS build** workflow
+
+## Publish an update
+
+Run the **EAS Update** workflow and select a channel:
+
+| Channel       | `APP_ENV`     | EAS environment |
+| ------------- | ------------- | --------------- |
+| `development` | `development` | `development`   |
+| `staging`     | `staging`     | `preview`       |
+| `production`  | `production`  | `production`    |
+
+EAS has no built-in `staging` environment, so `preview` is used instead.
+
+## Pull request previews
+
+The **EAS Preview** workflow publishes an update for each pull request, and comments a QR code to open it with the [development client](#development-client-recommended). The preview only opens if the native side of the pull request matches the installed development client.

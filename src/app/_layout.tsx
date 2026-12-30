@@ -19,6 +19,7 @@ import { env } from '@/env';
 import { DevTools } from '@/features/devtools/devtools';
 import { useThemeSync } from '@/features/theme/use-theme-sync';
 import { useThemedStyle } from '@/features/theme/use-themed-style';
+import { UpdateToast } from '@/features/updates/update-toast';
 import { SplashScreenManager } from '@/layout/splash-screen-manager';
 
 // SplashScreen hide management in splash-screen-manager.tsx
@@ -45,6 +46,7 @@ export default function RootLayout() {
                 <Slot />
               </SplashScreenManager>
               <Sonner />
+              <UpdateToast />
               {env.NODE_ENV === 'development' && (
                 <DevTools queryClient={queryClient} />
               )}
