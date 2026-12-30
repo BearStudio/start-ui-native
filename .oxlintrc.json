@@ -13,7 +13,6 @@
   "ignorePatterns": [
     "src/lib/hey-api/generated/**",
     ".rnstorybook/storybook.requires.ts",
-    "uniwind-types.d.ts",
     "src/uniwind-types.d.ts"
   ],
   "rules": {

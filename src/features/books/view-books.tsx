@@ -38,8 +38,8 @@ export const ViewBooks = () => {
     if (books.isPending) return set('pending');
     if (books.status === 'error') return set('error');
 
-    // TanStack Query 5.108+ no longer infers page shape when spreading
-    // hey-api infinite options with extra page-param fields.
+    // Spreading hey-api infinite options with extra page-param fields
+    // drops page-item inference in TanStack Query 5.108+.
     const pages = books.data.pages as BookGetAllResponse[];
     if (!pages[0]?.total) return set('empty');
 

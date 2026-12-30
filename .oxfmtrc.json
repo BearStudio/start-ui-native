@@ -22,7 +22,6 @@
     "**/*.mdx",
     ".env*",
     "src/lib/hey-api/generated",
-    "uniwind-types.d.ts",
     "src/uniwind-types.d.ts"
   ]
 }
