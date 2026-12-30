@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { AppState } from 'react-native';
 import { toast } from 'sonner-native';
 
+import { Button } from '@/components/ui/button';
+
 import { useThemedStyle } from '@/features/theme/use-themed-style';
 
 const UPDATE_TOAST_ID = 'app-update';
@@ -75,7 +77,11 @@ const UpdateToastContent = () => {
       id: UPDATE_TOAST_ID,
       description: t('updates:description'),
       duration: Infinity,
-      action: { label: t('updates:restart'), onClick: restart },
+      action: (
+        <Button size="sm" onPress={restart}>
+          {t('updates:restart')}
+        </Button>
+      ),
       cancel: { label: t('updates:later'), onClick: () => {} },
     });
   });
