@@ -6,7 +6,6 @@ import { toast } from 'sonner-native';
 import z from 'zod';
 
 import { useDisclosure } from '@/hooks/use-disclosure';
-import { useRefreshOnFocus } from '@/hooks/use-refresh-on-focus';
 import { useAppForm } from '@/lib/tanstack-form/config';
 
 import { IconEdit3, IconLogOut } from '@/components/icons/generated';
@@ -16,7 +15,6 @@ import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { Button } from '@/components/ui/button';
 import { Card, CardBody, CardHeader, CardTitle } from '@/components/ui/card';
 import { Divider } from '@/components/ui/divider';
-import { EmptyState } from '@/components/ui/empty-state';
 import { ErrorState } from '@/components/ui/error-state';
 import { FullLoader } from '@/components/ui/full-loader';
 import { LocaleSwitcher } from '@/components/ui/locale-switcher';
@@ -31,7 +29,6 @@ export const ViewAccount = () => {
   const session = authClient.useSession();
   const queryClient = useQueryClient();
   const { t } = useTranslation(['account', 'auth']);
-  useRefreshOnFocus();
 
   const signoutSheet = useDisclosure();
   const updateNameSheet = useDisclosure();
@@ -65,8 +62,10 @@ export const ViewAccount = () => {
 
   const ui = getUiState((set) => {
     if (session.isPending) return set('pending');
-    if (session.error) return set('error', { error: session.error });
+    // Keep showing the account (and sign out) when a session refresh fails.
+    if (session.error && !session.data) return set('error');
 
+    // The logged layout redirects to the sign-in screen.
     if (!session.data) return set('not-logged');
 
     return set('default', {
@@ -89,9 +88,7 @@ export const ViewAccount = () => {
                   }}
                 />
               ))
-              .match('not-logged', () => (
-                <EmptyState title={t('account:user.notLogged')} />
-              ))
+              .match('not-logged', () => <></>)
               .match('default', ({ data }) => (
                 <Card>
                   <CardHeader>
@@ -138,7 +135,7 @@ export const ViewAccount = () => {
                         >
                           <Icon
                             icon={IconLogOut}
-                            className="size-5 text-destructive-foreground"
+                            className="text-destructive-foreground size-5"
                           />
                           <Button.Text>
                             {t('auth:signOut.confirm.signOut')}

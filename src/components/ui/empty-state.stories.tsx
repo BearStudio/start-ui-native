@@ -26,11 +26,3 @@ export default meta;
 type Story = StoryObj<typeof EmptyState>;
 
 export const Default: Story = {};
-
-export const WithAction: Story = {
-  name: 'With action',
-  args: {
-    actionLabel: 'Refresh',
-    onAction: () => undefined,
-  },
-};

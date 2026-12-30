@@ -9,11 +9,11 @@
   "list": {
     "empty": "There are no books",
     "emptyDescription": "When books are added, they will show up here.",
-    "error": "We couldn't load the books",
-    "errorDescription": "Check your connection and try again."
+    "error": "We couldn't load the books"
   },
   "detail": {
     "error": "We couldn't load this book",
-    "errorDescription": "Check your connection and try again."
+    "notFound": "This book doesn't exist",
+    "notFoundDescription": "It may have been removed."
   }
 }

@@ -30,7 +30,7 @@ const BOOKS_NUM_COLUMNS = {
 export const ViewBooks = () => {
   const { t } = useTranslation(['books']);
   const numColumns = useResponsiveValue(BOOKS_NUM_COLUMNS);
-  useRefreshOnFocus();
+  useRefreshOnFocus(api.bookGetAllInfiniteQueryKey());
 
   const books = useInfiniteQuery({
     ...api.bookGetAllInfiniteOptions(),
@@ -39,8 +39,11 @@ export const ViewBooks = () => {
   });
 
   const ui = getUiState((set) => {
+    // Offline, the first load is paused and would stay pending forever.
+    if (books.isPending && books.isPaused) return set('error');
     if (books.isPending) return set('pending');
-    if (books.status === 'error') return set('error');
+    // Keep showing the loaded books when a refetch or the next page fails.
+    if (books.isLoadingError) return set('error');
 
     // Spreading hey-api infinite options with extra page-param fields
     // drops page-item inference in TanStack Query 5.108+.
@@ -76,7 +79,6 @@ export const ViewBooks = () => {
         .match('error', () => (
           <ErrorState
             title={t('books:list.error')}
-            description={t('books:list.errorDescription')}
             onRetry={() => {
               void books.refetch();
             }}

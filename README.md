@@ -45,7 +45,11 @@ EXPO_PUBLIC_BASE_URL # Base URL of your server, useful if you are using Start UI
 # OPTIONAL TO OVERRIDE
 EXPO_PUBLIC_AUTH_URL # Better-auth url (default `${EXPO_PUBLIC_BASE_URL}/api/auth`)
 EXPO_PUBLIC_OPENAPI_URL # OpenAPI contract URL (default `${EXPO_PUBLIC_BASE_URL}/openapi/app/schema`)
+EXPO_PUBLIC_OBSERVE_ENABLED # `true` to enable Expo Observe metrics and error reporting (default disabled)
 ```
+
+> [!NOTE]
+> `EXPO_PUBLIC_OBSERVE_ENABLED` is also read at prebuild time: changing it requires a new native build, and the same value must be set for EAS builds and updates. Set your own `EAS_PROJECT_ID` in `app.config.ts` first, as data is sent to that project. Data is only sent from release builds.
 
 ## API SDK generation
 

@@ -4,42 +4,43 @@ import {
   QueryClient,
 } from '@tanstack/react-query';
 import * as Network from 'expo-network';
-import { AppState, Platform, type AppStateStatus } from 'react-native';
+import { AppState, Platform } from 'react-native';
 
-export const queryClient = new QueryClient();
-
-function onAppStateChange(status: AppStateStatus) {
-  // React Query already refetches on window focus in the browser.
-  if (Platform.OS !== 'web') {
-    focusManager.setFocused(status === 'active');
-  }
-}
+export const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      // Avoid refetching (every loaded page, for infinite queries) each time
+      // a screen or the app is focused again.
+      staleTime: 30_000,
+    },
+  },
+});
 
 function setupFocusManager() {
-  if (Platform.OS === 'web') {
-    return;
-  }
-
-  AppState.addEventListener('change', onAppStateChange);
+  AppState.addEventListener('change', (status) => {
+    focusManager.setFocused(status === 'active');
+  });
 }
 
 function setupOnlineManager() {
-  if (Platform.OS === 'web') {
-    return;
-  }
-
   onlineManager.setEventListener((setOnline) => {
     let initialized = false;
 
+    // `isConnected` is optional: only an explicit `false` means offline,
+    // otherwise queries would stay paused on an unknown network state.
+    const syncOnline = (state: Network.NetworkState) => {
+      setOnline(state.isConnected !== false);
+    };
+
     const subscription = Network.addNetworkStateListener((state) => {
       initialized = true;
-      setOnline(!!state.isConnected);
+      syncOnline(state);
     });
 
     Network.getNetworkStateAsync()
       .then((state) => {
         if (!initialized) {
-          setOnline(!!state.isConnected);
+          syncOnline(state);
         }
       })
       .catch(() => {
@@ -50,5 +51,8 @@ function setupOnlineManager() {
   });
 }
 
-setupFocusManager();
-setupOnlineManager();
+// React Query already handles focus and network status in the browser.
+if (Platform.OS !== 'web') {
+  setupFocusManager();
+  setupOnlineManager();
+}

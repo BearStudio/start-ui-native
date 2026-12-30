@@ -15,8 +15,6 @@
     "backInSafety": "Back in safe place"
   },
   "errorBoundary": {
-    "title": "Something went wrong",
-    "description": "An unexpected error occurred. You can try again.",
-    "retry": "Try again"
+    "description": "An unexpected error occurred. You can try again."
   }
 }

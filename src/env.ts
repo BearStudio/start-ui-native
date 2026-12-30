@@ -19,9 +19,9 @@ export const env = createEnv({
     /** OpenAPI schema URL for API client generation. Defaults to `{BASE_URL}/api/openapi/app/schema` when unset. */
     EXPO_PUBLIC_OPENAPI_URL: z.url().optional(),
     /**
-     * Expo Observe error reporting. Unset: production native builds only.
-     * `true` also reports from development native builds. `false` disables it.
-     * Always a no-op in Expo Go (native module is not included).
+     * Expo Observe (metrics and error reporting). Opt-in: nothing is collected
+     * unless set to `true`. Data is only sent from release builds. Also read at
+     * prebuild time in `app.config.ts`, so changing it requires a new build.
      */
     EXPO_PUBLIC_OBSERVE_ENABLED: z.enum(['true', 'false']).optional(),
   },

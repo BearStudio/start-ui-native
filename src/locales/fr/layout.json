@@ -15,8 +15,6 @@
     "backInSafety": "Retourner en lieu sûr"
   },
   "errorBoundary": {
-    "title": "Une erreur est survenue",
-    "description": "Une erreur inattendue s'est produite. Vous pouvez réessayer.",
-    "retry": "Réessayer"
+    "description": "Une erreur inattendue s'est produite. Vous pouvez réessayer."
   }
 }

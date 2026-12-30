@@ -9,11 +9,11 @@
   "list": {
     "empty": "Aucun livre disponible",
     "emptyDescription": "Les livres apparaîtront ici une fois ajoutés.",
-    "error": "Impossible de charger les livres",
-    "errorDescription": "Vérifiez votre connexion et réessayez."
+    "error": "Impossible de charger les livres"
   },
   "detail": {
     "error": "Impossible de charger ce livre",
-    "errorDescription": "Vérifiez votre connexion et réessayez."
+    "notFound": "Ce livre n'existe pas",
+    "notFoundDescription": "Il a peut-être été supprimé."
   }
 }

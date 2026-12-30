@@ -2,7 +2,6 @@
   "user": {
     "signOut": "Sign out",
     "loadError": "We couldn't load your account",
-    "notLogged": "You are not signed in",
     "name": "Name",
     "email": "Email",
     "updateName": {

@@ -6,8 +6,10 @@ import { View } from 'react-native';
 import { useRefreshOnFocus } from '@/hooks/use-refresh-on-focus';
 import { api } from '@/lib/hey-api/api';
 
+import { IconBookOpenFill } from '@/components/icons/generated';
 import { Card, CardBody } from '@/components/ui/card';
 import { Divider } from '@/components/ui/divider';
+import { EmptyState } from '@/components/ui/empty-state';
 import { ErrorState } from '@/components/ui/error-state';
 import { FullLoader } from '@/components/ui/full-loader';
 import { Text } from '@/components/ui/text';
@@ -17,13 +19,18 @@ import { ViewSafeScrollContent } from '@/layout/view-safe-scroll-content';
 
 export const ViewBook = (props: { bookId: string }) => {
   const { t } = useTranslation(['books']);
-  useRefreshOnFocus();
 
-  const book = useQuery(api.bookGetByIdOptions({ path: { id: props.bookId } }));
+  const bookOptions = api.bookGetByIdOptions({ path: { id: props.bookId } });
+  const book = useQuery(bookOptions);
+  useRefreshOnFocus(bookOptions.queryKey);
 
   const ui = getUiState((set) => {
+    // Offline, the first load is paused and would stay pending forever.
+    if (book.isPending && book.isPaused) return set('error');
     if (book.isPending) return set('pending');
-    if (book.status === 'error') return set('error');
+    if (book.error?.code === 'NOT_FOUND') return set('not-found');
+    // Keep showing the loaded book when a refetch fails.
+    if (book.isLoadingError) return set('error');
 
     return set('default', {
       data: book.data,
@@ -37,10 +44,16 @@ export const ViewBook = (props: { bookId: string }) => {
         .match('error', () => (
           <ErrorState
             title={t('books:detail.error')}
-            description={t('books:detail.errorDescription')}
             onRetry={() => {
               void book.refetch();
             }}
+          />
+        ))
+        .match('not-found', () => (
+          <EmptyState
+            icon={IconBookOpenFill}
+            title={t('books:detail.notFound')}
+            description={t('books:detail.notFoundDescription')}
           />
         ))
         .match('default', ({ data }) => (
