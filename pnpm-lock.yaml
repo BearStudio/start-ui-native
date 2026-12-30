@@ -8,7 +8,7 @@ overrides:
   ua-parser-js: 2.0.10
   '@hey-api/openapi-ts>typescript': npm:@typescript/typescript6@6.0.2
 
-pnpmfileChecksum: sha256-Jj0knzCYUwgdNCSrNtTuAuotyZt2dDYL/TI1tx0j4CE=
+pnpmfileChecksum: sha256-r/rEvFNVV2otW+/vm616Y1DBvUrP2eKrDItfJ+lFZR4=
 
 importers:
 
